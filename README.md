@@ -1,6 +1,6 @@
 # Meta ads simulator
 
-**[▶ Open the simulator](https://claude.ai/artifact/XGrDx35J9XYKBMQxdWgDjB)**
+**[▶ Open the simulator](https://vicentesm-code.github.io/meta-ads-simulator/)**
 
 A practice sandbox for learning Meta (Facebook and Instagram) ads, set up for selling paintings online.
 
