@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta ads simulator</title>
+<meta name="claude:search" content="A practice simulator for Meta (Facebook and Instagram) ads, set up for an artist selling paintings online. You build a campaign — objective, audience, placements, ad format, offer and landing page — see a live ad preview, and simulate days of results with spend, clicks, purchases, ROAS and profit. A coach explains what went wrong, a log compares experiments, and challenges teach the learning phase, retargeting and break-even. Like a sandbox version of Ads Manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101114);--ink:light-dark(#141518,#eeece6);--mut:light-dark(#555962,#a9acb4);--wall:light-dark(#f2f1ee,#1a1c22);--line:light-dark(#dddbd6,#30333b);--blue:light-dark(#2236c4,#8f9cff);--band:light-dark(#2236c4,#141c66);--yel:#f6b800;--red:light-dark(#c4301c,#ff8370);--ok:light-dark(#2236c4,#9aa6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.top .lede{max-width:62ch;margin-top:12px;color:#dfe3ff;font-size:17px}
+.studio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:24px;margin-top:28px;align-items:start}
+@media(max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{flex:1 1 0;min-height:44px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;font:600 15px Inter,sans-serif;padding:0 10px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.pane[hidden]{display:none}
+@media(max-width:560px){.pane{grid-template-columns:minmax(0,1fr)}}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.wide{grid-column:1/-1}
+label{font-weight:600;font-size:15px}
+select,input[type=number]{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.chk{flex-direction:row;align-items:center;gap:12px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.tip{font-size:14px;color:var(--mut);line-height:1.45}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.presets span{font-size:14px;color:var(--mut);margin-right:4px}
+.presets button,.ghost{min-height:40px;border:1.5px solid var(--line);background:var(--wall);color:var(--ink);border-radius:999px;font:500 14px Inter,sans-serif;padding:0 14px;cursor:pointer}
+.side{display:flex;flex-direction:column;gap:16px}
+.run{min-height:56px;width:100%;border:0;border-radius:14px;background:var(--yel);color:#141518;font:800 19px Archivo,Inter,sans-serif;cursor:pointer}
+.run:hover{filter:brightness(1.05)}
+.sideNote{font-size:14px;color:#dfe3ff;text-align:center}
+/* ad preview */
+.phone{background:var(--bg);color:var(--ink);border-radius:22px;padding:14px 0 16px;max-width:380px;width:100%;margin:0 auto;box-shadow:0 18px 40px rgba(0,0,20,.35)}
+.ph{display:flex;gap:10px;align-items:center;padding:0 14px}
+.av{width:36px;height:36px;border-radius:50%;background:conic-gradient(#f6a35b,#e0584a,#2236c4,#f6a35b);flex:none}
+.ph b{display:block;font-size:14px}.ph small{font-size:13px;color:var(--mut)}
+.pt{font-size:14px;padding:10px 14px;line-height:1.45}
+.media{display:block;width:100%;aspect-ratio:4/5;overflow:hidden;background:#222;position:relative}
+.media.sq{aspect-ratio:1}
+.media svg{display:block;width:100%;height:100%}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--wall)}
+.pf small{display:block;font-size:13px;color:var(--mut)}.pf b{font-size:14px;display:block}
+.cta{flex:none;background:var(--line);color:var(--ink);font:600 14px Inter,sans-serif;border-radius:8px;padding:8px 12px}
+.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px}
+.car>div{flex:0 0 72%;scroll-snap-align:start;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play i{width:62px;height:62px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.play i::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;border-radius:6px;padding:2px 7px}
+.reel{position:relative;aspect-ratio:9/16;max-height:560px;margin:0 auto;border-radius:16px;overflow:hidden;background:#000}
+.reel svg{width:100%;height:100%;display:block}
+.reel .ov{position:absolute;left:0;right:0;bottom:0;padding:60px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:14px}
+.reel .ov .cta{display:block;text-align:center;margin-top:10px;background:#fff;color:#141518}
+.mark{font-size:13px;color:#cdd3ff;text-align:center}
+/* results */
+.res .in>*+*{margin-top:28px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:6px 14px;border-radius:999px;background:var(--wall)}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--mut)}
+.status.Active i{background:var(--blue)}.status.limited i{background:var(--red)}.status.Learning i{background:var(--yel)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.big{font:800 clamp(52px,9vw,104px)/1 Archivo,Inter,sans-serif;letter-spacing:-.03em}
+.big.neg{color:var(--red)}.big.pos{color:var(--ok)}
+.bigl{font-size:15px;color:var(--mut);margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.two div{border-top:3px solid var(--ink);padding-top:10px}
+.two b{display:block;font:800 clamp(28px,4vw,40px)/1.05 Archivo,Inter,sans-serif}
+.two small{font-size:14px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px 26px;padding:14px 0;border-block:1px solid var(--line)}
+.row div{font-size:14px;color:var(--mut)}.row b{display:block;font-size:19px;color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.coach{display:flex;flex-direction:column;gap:14px}
+.tipc{padding:16px 18px;border-radius:12px;background:var(--wall)}
+.tipc h3{font-size:18px;margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.tipc h3 i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--mut);transform:translateY(-1px)}
+.tipc.bad h3 i{background:var(--red)}.tipc.good h3 i{background:var(--blue)}.tipc.info h3 i{background:var(--yel)}
+.tipc p{font-size:15px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.fun{display:flex;flex-direction:column;gap:10px}
+.fr{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.fr .bar{height:30px;background:var(--wall);border-radius:6px;overflow:hidden}
+.fr .bar span{display:flex;align-items:center;height:100%;background:var(--blue);color:#fff;font-weight:600;padding-left:8px;white-space:nowrap;min-width:fit-content;border-radius:6px}
+.fr em{grid-column:2;font-style:normal;color:var(--mut);font-size:13px;margin-top:-6px}
+#chart{width:100%;height:240px;display:block}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.lab{white-space:normal;min-width:14em}
+tbody tr.cur{background:var(--wall)}
+.neg{color:var(--red)}.pos{color:var(--ok)}
+.log{background:var(--wall)}
+.log .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.chal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ch{background:var(--bg);border-radius:12px;padding:16px;border:2px solid transparent}
+.ch.next{border-color:var(--blue)}
+.ch.done{opacity:.7}
+.ch h3{font-size:17px;margin-bottom:6px}
+.ch small{display:block;margin-top:8px;font-weight:600;font-size:13px;color:var(--mut)}
+.ch.done small{color:var(--ok)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 32px;margin-top:20px}
+.gl b{display:block}
+.gl p{font-size:15px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.err{padding:18px;border-radius:12px;background:var(--wall);border-left:4px solid var(--red)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.res{transition:opacity .25s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band top">
+<div class="in">
+<h1>Meta ads simulator</h1>
+<p class="lede">Build a Facebook and Instagram campaign for your paintings, run it, and see what happens to your money. Change one thing at a time and compare runs in the log below.</p>
+
+<div class="studio">
+<form class="panel" id="builder" autocomplete="off">
+<div class="tabs" role="tablist">
+<button type="button" role="tab" id="t-camp" aria-selected="true" data-p="p-camp">Campaign</button>
+<button type="button" role="tab" id="t-aud" aria-selected="false" data-p="p-aud">Audience</button>
+<button type="button" role="tab" id="t-ad" aria-selected="false" data-p="p-ad">Ad</button>
+<button type="button" role="tab" id="t-shop" aria-selected="false" data-p="p-shop">Your shop</button>
+</div>
+
+<div class="pane" id="p-camp" role="tabpanel">
+<div class="fld wide"><label for="obj">Campaign objective</label>
+<select id="obj"><option value="awareness">Awareness</option><option value="traffic">Traffic</option><option value="engagement">Engagement</option><option value="sales" selected>Sales</option></select><p class="tip" id="tip-obj"></p></div>
+<div class="fld"><label for="event">Conversion event</label>
+<select id="event"><option value="purchase">Purchase</option><option value="atc">Add to cart</option><option value="lpv">Landing page view</option></select><p class="tip" id="tip-event"></p></div>
+<div class="fld chk"><input type="checkbox" id="pixel" checked><label for="pixel">Meta pixel and Conversions API installed on my site</label></div>
+<div class="fld"><label for="budget">Daily budget (<span class="cs">kr</span>)</label>
+<input type="number" id="budget" min="1" step="1" value="150"><p class="tip" id="tip-budget"></p></div>
+<div class="fld"><label for="days">Run for</label>
+<select id="days"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select><p class="tip">Meta needs about a week to learn. Judge a campaign after 7 days, not 2.</p></div>
+</div>
+
+<div class="pane" id="p-aud" role="tabpanel" hidden>
+<div class="fld"><label for="loc">Location</label>
+<select id="loc"><option value="dk" selected>Denmark</option><option value="nordics">Nordic countries</option><option value="eu">European Union</option><option value="us">United States</option><option value="world">Worldwide</option></select><p class="tip" id="tip-loc"></p></div>
+<div class="fld"><label for="age">Age</label>
+<select id="age"><option value="18">18 – 65+</option><option value="25" selected>25 – 65+</option><option value="35">35 – 65+</option><option value="45">45 – 65+</option></select><p class="tip" id="tip-age"></p></div>
+<div class="fld wide"><label for="aud">Audience</label>
+<select id="aud"><option value="broad" selected>Advantage+ audience (broad)</option><option value="interests">Interests: art, painting, interior design</option><option value="retarget">Retargeting: site visitors, last 30 days</option><option value="lookalike">Lookalike: 1% like my buyers</option></select><p class="tip" id="tip-aud"></p></div>
+<div class="fld wide"><label for="place">Placements</label>
+<select id="place"><option value="adv" selected>Advantage+ placements (automatic)</option><option value="feeds">Feeds only</option><option value="reels">Stories and Reels only</option></select><p class="tip" id="tip-place"></p></div>
+</div>
+
+<div class="pane" id="p-ad" role="tabpanel" hidden>
+<div class="fld"><label for="fmt">Format</label>
+<select id="fmt"><option value="single">Single image: the painting</option><option value="room" selected>Single image: painting on a wall</option><option value="carousel">Carousel: several paintings</option><option value="video">Video: painting process</option><option value="reel">Reel: vertical video</option></select><p class="tip" id="tip-fmt"></p></div>
+<div class="fld"><label for="hook">Ad text angle</label>
+<select id="hook"><option value="price">Title, size and price</option><option value="story">The story behind it</option><option value="room" selected>Picture it in your home</option><option value="scarcity">Only one original</option></select><p class="tip" id="tip-hook"></p></div>
+<div class="fld"><label for="offer">Offer</label>
+<select id="offer"><option value="none" selected>No offer</option><option value="ship">Free shipping</option><option value="disc">10% off</option></select><p class="tip" id="tip-offer"></p></div>
+<div class="fld"><label for="cta">Button</label>
+<select id="cta"><option value="shop" selected>Shop now</option><option value="learn">Learn more</option></select><p class="tip" id="tip-cta"></p></div>
+<div class="fld wide"><label for="dest">Link goes to</label>
+<select id="dest"><option value="product" selected>The painting's product page</option><option value="collection">A collection page</option><option value="home">My homepage</option></select><p class="tip" id="tip-dest"></p></div>
+</div>
+
+<div class="pane" id="p-shop" role="tabpanel" hidden>
+<div class="fld"><label for="price">Average painting price (<span class="cs">kr</span>)</label>
+<input type="number" id="price" min="1" step="50" value="3500"><p class="tip">Higher prices mean fewer buyers per visitor, but more per sale.</p></div>
+<div class="fld"><label for="margin">You keep after costs (%)</label>
+<input type="number" id="margin" min="5" max="100" step="5" value="70"><p class="tip" id="tip-margin"></p></div>
+<div class="fld"><label for="speed">Site speed on phones</label>
+<select id="speed"><option value="fast" selected>Fast (under 2 s)</option><option value="ok">OK (2–4 s)</option><option value="slow">Slow (over 4 s)</option></select><p class="tip">Many people leave before a slow page loads, so you pay for clicks that never arrive.</p></div>
+<div class="fld"><label for="cur">Currency</label>
+<select id="cur"><option value="DKK" selected>Danish kroner</option><option value="EUR">Euro</option><option value="USD">US dollar</option></select></div>
+<div class="fld"><label for="visitors">Website visitors per month</label>
+<input type="number" id="visitors" min="0" step="100" value="800"><p class="tip">Sets the size of a retargeting audience.</p></div>
+<div class="fld"><label for="buyers">Past buyers you could upload</label>
+<input type="number" id="buyers" min="0" step="10" value="40"><p class="tip">A lookalike works well from about 100 buyers.</p></div>
+</div>
+
+<div class="presets"><span>Try a setup:</span>
+<button type="button" data-pre="mistake">Beginner mistake</button>
+<button type="button" data-pre="starter">Solid starter</button>
+<button type="button" data-pre="interests">Art lovers</button>
+<button type="button" data-pre="retarget">Retargeting</button>
+</div>
+</form>
+
+<div class="side">
+<div class="phone" id="preview" aria-label="Ad preview"></div>
+<p class="mark">Example ad text and painting. Your settings drive the results, not the wording.</p>
+<button class="run" id="run" type="button">Run campaign</button>
+<p class="sideNote" id="runNote">Each run has its own luck, like real life. Run twice to see the spread.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band res" id="results">
+<div class="in" id="out"><p>Run a campaign to see results.</p></div>
+</section>
+
+<section class="band log">
+<div class="in">
+<div class="head"><div><h2>Your experiments</h2><p class="note" style="margin-top:8px">Change one setting, run again, and compare. Tap a row's Load to bring its settings back.</p></div><button class="ghost" id="clear" type="button">Clear log</button></div>
+<div id="logt"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<h2>Challenges</h2>
+<p class="note" style="margin:8px 0 20px">Each one teaches a lesson that costs real money to learn the hard way.</p>
+<div class="chal" id="chal"></div>
+</div>
+</section>
+
+<section class="band" style="background:var(--wall)">
+<div class="in">
+<h2>The words in Ads Manager</h2>
+<div class="gl">
+<div><b>CPM</b><p>Cost per 1,000 impressions: what you pay just to be seen. Rises with small audiences, competition and in December.</p></div>
+<div><b>CTR (link)</b><p>Share of people who saw the ad and clicked the link. Your creative's report card. Around 1% is decent.</p></div>
+<div><b>CPC</b><p>Cost per link click. Cheap clicks only matter if those people buy.</p></div>
+<div><b>Landing page view</b><p>A click where your page actually loaded. The gap to link clicks shows how much a slow site costs you.</p></div>
+<div><b>Conversion rate</b><p>Purchases per landing page view. For original art it is usually well under 1%.</p></div>
+<div><b>Cost per purchase (CPA)</b><p>Spend divided by purchases. Must stay below what you keep from a sale.</p></div>
+<div><b>ROAS</b><p>Return on ad spend: revenue divided by spend. Break-even ROAS is 1 ÷ your margin, so 70% margin needs 1.43.</p></div>
+<div><b>Frequency</b><p>Average times each person saw your ad. Above about 3, people tune out and clicks fall: ad fatigue.</p></div>
+<div><b>Learning phase</b><p>Meta's testing period. It needs about 50 of your chosen events in 7 days to settle. Fewer means "Learning limited" and less stable results.</p></div>
+<div><b>Pixel and Conversions API</b><p>Code on your site that tells Meta who visited and bought. Without it Meta can't find buyers or retarget visitors.</p></div>
+<div><b>Advantage+</b><p>Meta's automation: it picks the audience or placements for you. Strong when the pixel feeds it good data.</p></div>
+<div><b>Retargeting</b><p>Showing ads to people who already visited. Small, warm, and usually your best return.</p></div>
+</div>
+<p class="note" style="margin-top:28px">This is a teaching model built on typical ranges for small art shops, not Meta's real auction. Real numbers vary by season, country and creative. Use it to learn how the levers interact, then test with a small real budget.</p>
+</div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const RATE={DKK:7.46,EUR:1,USD:1.08};
+const TIPS={
+obj:{awareness:"Shows your ad to as many people as possible, cheaply. Meta looks for people who will remember it, not buyers.",traffic:"Meta finds people who click links. Clicks are cheap, but clickers are rarely buyers.",engagement:"Meta finds people who like, comment and share. Good for social proof; few of them visit your shop.",sales:"Meta finds people likely to buy, using your pixel's data. The right objective for selling paintings once the pixel works."},
+event:{purchase:"The strongest signal, but Meta wants about 50 purchases a week to finish learning. Hard with paintings.",atc:"Happens about 4× as often as a purchase, so Meta learns faster while still aiming near buyers.",lpv:"Easiest to finish learning. Meta finds people who actually load your page."},
+loc:{dk:"Small market and pricier ads, but buyers trust a local artist and shipping is easy.",nordics:"A bigger pool of similar buyers, and shipping is still simple.",eu:"Cheaper reach, but shipping and returns put some buyers off.",us:"A huge market with expensive ads, and shipping a painting overseas costs a lot.",world:"The cheapest impressions, mostly in countries where few people will buy and ship a painting."},
+age:{"18":"Everyone. Younger people click but rarely buy original art.","25":"Leaves out students while keeping most buyers.","35":"Fewer people, more buying power.","45":"The smallest group, and the most likely to buy original art."},
+aud:{broad:"You give Meta almost no limits and its algorithm finds buyers. Works best with the Sales objective and a working pixel.",interests:"People interested in art, painting, galleries and interior design. Smaller and pricier, but a closer fit.",retarget:"People who visited your site in the last 30 days. The warmest audience: needs the pixel, and is only as big as your traffic.",lookalike:"People similar to your past buyers. Needs about 100 buyers, or a customer list, to work well."},
+place:{adv:"Meta puts the ad wherever results are cheapest: Feeds, Stories, Reels and more.",feeds:"Only Facebook and Instagram feeds. Pricier, but the painting is seen large and still.",reels:"Only Stories and Reels: cheap and full-screen. Still images do poorly here; video does well."},
+fmt:{single:"The painting on its own. Clean, but people can't judge its size.",room:"The painting on a wall. Buyers see the size and imagine it at home.",carousel:"Several paintings to swipe. Good for showing a collection.",video:"A short clip of you painting. Stops the scroll and builds trust in the artist.",reel:"A vertical video made for Reels and Stories."},
+hook:{price:"Price up front means fewer clicks, but the people who click can afford it.",story:"The story draws curiosity clicks, not all from buyers.",room:"Helps people picture the painting at home.",scarcity:"Reminds people an original is one of a kind."},
+offer:{none:"Full price, full margin.",ship:"Removes a common reason to hesitate. Costs you about 4 points of margin.",disc:"More clicks and sales, but every sale brings in 10% less."},
+cta:{shop:"Tells people they are going to a shop. Fewer, more serious clicks.",learn:"Softer, so more clicks, but more of them are just browsing."},
+dest:{product:"Straight to the painting with a buy button. The fewest steps to buy.",collection:"People have to find the painting again. Fine after a carousel.",home:"People land somewhere general and most leave without finding the painting."}
+};
+const AD={price:"“Harbour at Dusk”. Original acrylic on canvas, 80 × 100 cm. {p}.",story:"I painted this over three winter weeks, chasing the last light over the harbour. An original, signed on the back.",room:"Imagine this above your sofa. Original painting, 80 × 100 cm, ready to hang.",scarcity:"One original. When it's sold, it's gone. Signed, 80 × 100 cm, ships in 3 days."};
+const PRE={
+mistake:{obj:"traffic",pixel:false,loc:"world",age:"18",aud:"broad",place:"adv",fmt:"single",hook:"story",offer:"none",cta:"learn",dest:"home",speed:"ok"},
+starter:{obj:"sales",event:"purchase",pixel:true,loc:"dk",age:"25",aud:"broad",place:"adv",fmt:"room",hook:"room",offer:"none",cta:"shop",dest:"product",speed:"fast"},
+interests:{obj:"sales",event:"atc",pixel:true,loc:"nordics",age:"35",aud:"interests",place:"feeds",fmt:"video",hook:"story",offer:"ship",cta:"shop",dest:"product",speed:"fast"},
+retarget:{obj:"sales",event:"purchase",pixel:true,loc:"dk",age:"25",aud:"retarget",place:"adv",fmt:"carousel",hook:"scarcity",offer:"ship",cta:"shop",dest:"collection",speed:"fast"}
+};
+const CHAL=[
+{t:"Make a sale",d:"Get at least one purchase from a campaign of 14 days or more.",ok:r=>r.days>=14&&r.pur>=1},
+{t:"Finish learning",d:"End a Sales campaign with the status Active. Hint: look at the conversion event.",ok:r=>r.status==="Active"&&r.obj==="sales"},
+{t:"Spot the cheap-click trap",d:"Run Traffic and Sales at the same daily budget, then compare cost per purchase in the log.",ok:(r,all)=>r.obj==="traffic"&&all.some(b=>b.obj==="sales"&&Math.abs(b.budE-r.budE)<.01)},
+{t:"Beat break-even",d:"Get a ROAS above your break-even over a 30-day campaign.",ok:r=>r.days===30&&r.roas>r.be},
+{t:"Warm audience",d:"Run a retargeting campaign with a ROAS above 3.",ok:r=>r.aud==="retarget"&&r.roas>3}
+];
+
+let runs=[],last=null,gid=0;
+
+/* ---------- form ---------- */
+const fields=()=>[...$("builder").querySelectorAll("input,select")];
+const F=()=>Object.fromEntries(fields().map(e=>[e.id,e.type==="checkbox"?e.checked:e.value]));
+const setF=f=>{for(const e of fields())if(e.id in f){if(e.type==="checkbox")e.checked=!!f[e.id];else e.value=f[e.id]}};
+const cur=()=>$("cur").value;
+const unit=(v,c=cur(),d)=>{d=d??(Math.abs(v)<20?2:0);const n=new Intl.NumberFormat("en-GB",{maximumFractionDigits:d,minimumFractionDigits:d}).format(Math.abs(v));return (v<0?"−":"")+(c==="DKK"?n+" kr":c==="EUR"?"€"+n:"$"+n)};
+const money=(eur,c=cur())=>unit(eur*RATE[c],c);
+const num=(v,d=0)=>new Intl.NumberFormat("en-GB",{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
+const pct=(v,d=2)=>num(v*100,d)+"%";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function tips(){
+  const f=F();
+  for(const k in TIPS){const t=$("tip-"+k);if(t)t.textContent=TIPS[k][f[k]]||""}
+  $("event").disabled=f.obj!=="sales";
+  if(f.obj!=="sales")$("tip-event").textContent="Only used by the Sales objective.";
+  const m=Math.max(5,+f.margin||70)/100,be=1/(m-(f.offer==="ship"?.04:0));
+  $("tip-margin").textContent=`Covers materials, framing, packaging and shipping. Your break-even ROAS: ${num(be,2)}.`;
+  const bE=(+f.budget||0)/RATE[f.cur];
+  $("tip-budget").textContent=bE<5?"Very low: Meta will barely get going.":bE<15?"Enough to learn, slowly.":bE<50?"A sensible test budget.":"Plenty to test with.";
+  document.querySelectorAll(".cs").forEach(s=>s.textContent={DKK:"kr",EUR:"€",USD:"$"}[f.cur]);
+}
+
+/* ---------- painting ---------- */
+const PAL=[["#f6a35b","#e0584a","#30428f","#14205a","#ffd27a"],["#a9d6ec","#f3dcb4","#3d82a8","#1b4a6b","#fff3d6"],["#8a8fa6","#d2a57c","#3b4a5e","#1f2833","#f1c48d"]];
+function art(v=0,attr=""){
+  const c=PAL[v%3],id="g"+(++gid);
+  return `<svg ${attr} viewBox="0 0 80 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Painting of a harbour"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="80" height="64" fill="url(#${id})"/><path d="M6 16q14-6 30 0M40 26q16-5 34 1M2 36q12-4 24 0" stroke="#fff" stroke-opacity=".28" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="54" cy="44" r="9" fill="${c[4]}"/><path d="M0 56q10-8 20-3t18-4 22 2 20-3V64H0z" fill="${c[3]}" opacity=".55"/><path d="M0 60q20-6 40-1t40-3v44H0z" fill="${c[2]}"/><path d="M0 74q25-6 50 1t30-4v29H0z" fill="${c[3]}"/><path d="M45 63h18M48 67h12M51 71h7" stroke="${c[4]}" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><path d="M14 70h18l-3 4H17z" fill="#15151c"/><path d="M22 69V50l9 18z" fill="#f4efe6"/><path d="M21 69V54l-6 14z" fill="#e8e2d6"/><path d="M60 82h12l-2 3h-8z" fill="#15151c"/><path d="M65 81V70l5 11z" fill="#f4efe6"/></svg>`;
+}
+function room(){
+  return `<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Painting hanging above a sofa"><rect width="100" height="125" fill="#e6e1d8"/><rect y="98" width="100" height="27" fill="#b99b7a"/><rect y="96" width="100" height="3" fill="#f4f1ea"/><rect x="31" y="15" width="38" height="47" fill="#2a2622"/>${art(0,'x="33" y="17" width="34" height="43"')}<path d="M24 64l26 2 26-2" stroke="#000" stroke-opacity=".08" stroke-width="2" fill="none"/><rect x="14" y="72" width="72" height="22" rx="6" fill="#3e5a6e"/><rect x="18" y="66" width="64" height="14" rx="5" fill="#4b6a80"/><rect x="10" y="74" width="10" height="20" rx="4" fill="#35505f"/><rect x="80" y="74" width="10" height="20" rx="4" fill="#35505f"/><rect x="22" y="92" width="3" height="7" fill="#2a2622"/><rect x="75" y="92" width="3" height="7" fill="#2a2622"/><rect x="26" y="70" width="12" height="9" rx="3" fill="#f6b800"/><path d="M90 98c-1-10-6-16-3-26m3 26c2-9 8-14 5-24m-5 24c-4-7-9-9-10-17" stroke="#3f7d4f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M84 98h12l-2 8h-8z" fill="#d06a3c"/></svg>`;
+}
+function preview(){
+  const f=F(),p=money((+f.price||0)/RATE[f.cur]);
+  let text=AD[f.hook].replace("{p}",p);
+  if(f.offer==="ship")text+=" Free shipping this month.";
+  if(f.offer==="disc")text+=" 10% off your first painting.";
+  const cta=f.cta==="shop"?"Shop now":"Learn more";
+  const head=`<div class="ph"><span class="av"></span><div><b>Your Studio</b><small>Sponsored</small></div></div>`;
+  const foot=(h=`Harbour at Dusk · original painting`)=>`<div class="pf"><div><small>yourstudio.com</small><b>${esc(h)}</b></div><span class="cta">${cta}</span></div>`;
+  let h;
+  if(f.fmt==="reel"){
+    h=`<div style="padding:0 14px"><div class="reel">${art(0)}<div class="ov"><b>Your Studio</b> · Sponsored<br>${esc(text)}<span class="cta">${cta}</span></div></div></div>`;
+  }else if(f.fmt==="carousel"){
+    const t=["Harbour at Dusk","Morning Tide","Before the Storm"];
+    h=head+`<p class="pt">${esc(text)}</p><div class="car">${t.map((n,i)=>`<div><div class="media sq">${art(i)}</div>${foot(n)}</div>`).join("")}</div>`;
+  }else{
+    const m=f.fmt==="room"?room():art(0);
+    const v=f.fmt==="video"?`<span class="play"><i></i></span><span class="dur">0:14</span>`:"";
+    h=head+`<p class="pt">${esc(text)}</p><div class="media">${m}${v}</div>`+foot();
+  }
+  $("preview").innerHTML=h;
+}
+
+/* ---------- model ---------- */
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function sim(f,seed){
+  const R=rng(seed),gauss=()=>{let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const pois=l=>{if(l<=0)return 0;if(l>40)return Math.max(0,Math.round(l+Math.sqrt(l)*gauss()));const L=Math.exp(-l);let k=0,p=1;do{k++;p*=R()}while(p>L);return k-1};
+  const r=RATE[f.cur],B=Math.max(0,+f.budget||0)/r,P=Math.max(1,+f.price||1)/r,D=+f.days,warn=[];
+  const LOC={dk:[9,4.2e6,1],nordics:[8,1.8e7,.9],eu:[6.5,3e8,.7],us:[13,2.3e8,.45],world:[3.5,2.5e9,.2]}[f.loc];
+  const AGE={"18":[1,.75],"25":[.85,.9],"35":[.65,1.1],"45":[.48,1.25]}[f.age];
+  let AU={broad:[1,1,1,1],interests:[.1,1.15,1.15,1.1],retarget:[0,1.8,1.9,4.5],lookalike:[.01,1.05,1.1,1]}[f.aud].slice();
+  let A=LOC[1]*AGE[0]*AU[0];
+  if(f.aud==="retarget")A=f.pixel?(+f.visitors||0)*.6:0;
+  if(f.aud==="lookalike"){const q=Math.min(1,(+f.buyers||0)/100);AU[3]=1+.6*q;}
+  if(!(A>=1))return{error:f.aud==="retarget"?"No one to retarget. Retargeting needs the Meta pixel on your site (Campaign tab) and some monthly visitors (Your shop tab).":"Your audience is empty."};
+  if(f.aud==="retarget"&&A<1000)warn.push("small");
+  const PL={adv:[.85,1],feeds:[1.15,1.08],reels:[.7,.85]}[f.place];
+  const vid=f.fmt==="reel"?(f.place==="reels"?1.35:f.place==="feeds"?.8:1.1):f.fmt==="video"?(f.place==="reels"?1.2:1):(f.place==="reels"?.85:1);
+  const OB={awareness:[.55,.45,.35,.9],traffic:[.9,1.4,.45,.75],engagement:[.75,.6,.5,.85],sales:[1.2,1,1,1]}[f.obj];
+  const FM={single:[.007,.95],room:[.01,1.15],carousel:[.0095,1.05],video:[.0115,1],reel:[.009,.95]}[f.fmt];
+  const HK={price:[.85,1.15],story:[1.15,1],room:[1.1,1.1],scarcity:[1.05,1.12]}[f.hook];
+  const CT={shop:[.95,1.1],learn:[1.08,.92]}[f.cta];
+  const OF={none:[1,1,1,0],ship:[1.06,1.15,1,.04],disc:[1.12,1.3,.9,0]}[f.offer];
+  const DS={product:1,collection:f.fmt==="carousel"?1:.85,home:.55}[f.dest];
+  const SP={fast:[.9,1],ok:[.75,.88],slow:[.5,.65]}[f.speed];
+  const priceF=Math.min(3,Math.pow(250/P,.7));
+  const salesNoPixel=f.obj==="sales"&&!f.pixel;
+  const baseCPM=LOC[0]*AU[1]*PL[0]*OB[0];
+  const baseCTR=FM[0]*AU[2]*PL[1]*vid*OB[1]*HK[0]*CT[0]*OF[0];
+  const baseCVR=.005*priceF*AU[3]*LOC[2]*AGE[1]*OB[2]*FM[1]*HK[1]*CT[1]*OF[1]*DS*SP[1]*(salesNoPixel?.5:1);
+  const lpvRate=SP[0]*OB[3],aov=P*OF[2],margin=Math.max(.05,(+f.margin||70)/100-OF[3]);
+  const evt=f.obj==="sales"?f.event:f.obj==="traffic"?"lpv":f.obj==="awareness"?"reach":"eng";
+  const EB={purchase:1.3,atc:1.15,lpv:1,reach:1,eng:1}[evt];
+  const track=!salesNoPixel;
+  let reach=0,status="Learning",exit=null,under=0,ev=[],days=[];
+  const T={spend:0,imp:0,clk:0,lpv:0,atc:0,pur:0,rev:0,eng:0};
+  for(let d=0;d<D;d++){
+    const sat=reach/A;
+    const cpm=baseCPM*Math.exp(gauss()*(status==="Active"?.08:.2))*(1+1.5*sat*sat);
+    const want=B/cpm*1000,cap=A*1.4,imp=Math.min(want,cap);
+    if(want>cap*1.05)under++;
+    const spend=imp*cpm/1000,nr=imp*(1-sat)*.75;
+    reach=Math.min(A,reach+nr);T.imp+=imp;
+    const freq=T.imp/Math.max(reach,1),fat=Math.max(.3,Math.exp(-.16*Math.max(0,freq-2.5)));
+    const lm=status==="Active"?EB:.9;
+    const clk=pois(imp*baseCTR*fat*Math.exp(gauss()*.1));
+    const lpv=Math.min(clk,pois(clk*lpvRate));
+    const cr=baseCVR*lm*(.85+.15*fat);
+    const pur=Math.min(lpv,pois(lpv*cr)),atc=pur+pois(lpv*cr*5);
+    const eng=pois(imp*.012*(f.obj==="engagement"?2.5:1)*fat);
+    const e={purchase:pur,atc,lpv,reach:nr,eng}[evt];
+    ev.push(track?e:0);
+    const w=ev.slice(-7).reduce((a,b)=>a+b,0);
+    if(status!=="Active"&&track&&w>=50){status="Active";exit=d+1}
+    else if(status==="Learning"&&d>=6)status="Learning limited";
+    T.spend+=spend;T.clk+=clk;T.lpv+=lpv;T.atc+=atc;T.pur+=pur;T.rev+=pur*aov;T.eng+=eng;
+    days.push({d:d+1,spend,imp,clk,pur,rev:pur*aov,freq,cpm,ctr:imp?clk/imp:0,cS:T.spend,cR:T.rev});
+  }
+  const evTot=ev.reduce((a,b)=>a+b,0);
+  return{f,seed,days,T,reach,A,status,exit,under,warn,evt,evTot,aov,margin,be:1/margin,
+    freq:T.imp/Math.max(reach,1),ctr:T.imp?T.clk/T.imp:0,cpc:T.clk?T.spend/T.clk:0,cpm:T.imp?T.spend/T.imp*1000:0,
+    cvr:T.lpv?T.pur/T.lpv:0,cpa:T.pur?T.spend/T.pur:0,roas:T.spend?T.rev/T.spend:0,profit:T.rev*margin-T.spend,
+    firstFreq:days[0]?.ctr||0,lastCtr:days[D-1]?.ctr||0,expCVR:baseCVR*.9,expCTR:baseCTR};
+}
+
+/* ---------- coach ---------- */
+function coach(s){
+  const f=s.f,t=[],T=s.T,M=v=>money(v);
+  const add=(k,h,b,p)=>t.push({k,h,b,p});
+  if(f.obj==="sales"&&!f.pixel)add("bad","Install the pixel first","Without the pixel, Meta can't see who buys, so the Sales objective is flying blind and never finishes learning. Install the Meta pixel and Conversions API (Shopify, Squarespace and WooCommerce have plugins), then come back.",100);
+  if(f.obj==="traffic")add("bad","Cheap clicks, few buyers",`You paid ${M(s.cpc)} per click, which looks great. But Meta found people who click, not people who buy: ${T.pur} purchase${T.pur==1?"":"s"} from ${num(T.clk)} clicks. Switch to Sales and compare cost per purchase.`,90);
+  if(f.obj==="awareness"||f.obj==="engagement")add("info",f.obj==="awareness"?"Seen, not sold":"Liked, not bought",`You reached ${num(s.reach)} people${f.obj==="engagement"?` and got ${num(T.eng)} likes, comments and shares`:""}. That warms people up, but it rarely sells a painting directly. Use it to grow a retargeting audience, then sell with a Sales campaign.`,80);
+  if(s.under>=Math.ceil(f.days/3))add("bad","Your audience is too small to spend the budget",`Meta could only spend ${M(s.T.spend)} of ${M((+f.budget/RATE[f.cur])*f.days)}. Each person saw the ad about ${num(s.freq,1)} times. Lower the budget or widen the audience.`,85);
+  if(s.status==="Learning limited"&&f.obj==="sales"&&f.pixel){
+    const per=s.evTot?T.spend/s.evTot:0,need=per?50/7*per:0;
+    add("bad","Stuck in learning",`Meta saw ${num(s.evTot)} ${({purchase:"purchases",atc:"add-to-carts",lpv:"landing page views"})[s.evt]} over ${f.days} days but wants about 50 in a single week.${need?` At your costs that needs roughly ${M(need)} a day.`:""} With paintings, try optimizing for Add to cart or Landing page view instead.`,75);
+  }
+  if(s.status==="Active"&&s.exit)add("good","Learning finished",`Meta had enough data by day ${s.exit}, and costs steadied after that. Avoid big edits now: they restart learning.`,40);
+  if(s.freq>3.5)add("bad","People are tired of your ad",`Frequency reached ${num(s.freq,1)}, and the click rate fell from ${pct(s.firstFreq)} on day 1 to ${pct(s.lastCtr)}. Refresh the creative or widen the audience.`,70);
+  if(s.ctr<.006&&f.obj!=="awareness")add("bad","The ad isn't stopping the scroll",`Only ${pct(s.ctr)} clicked. Try showing the painting on a wall, a process video, or a different angle in the text.`,60);
+  else if(s.ctr>=.011)add("good","Strong creative",`${pct(s.ctr)} of viewers clicked. That's above the usual 1%.`,30);
+  if(T.clk>40&&T.lpv/T.clk<.7)add("bad","You pay for visitors who never arrive",`${pct(1-T.lpv/T.clk,0)} of clicks didn't load your page. Speed up the site on phones: compress images and remove heavy apps.`,65);
+  if(f.dest==="home")add("bad","Send people to the painting",`People who click a painting want that painting. Your homepage makes them hunt for it, and most leave. Link to the product page.`,62);
+  if(f.loc==="world"||f.loc==="us")add("info",f.loc==="world"?"Cheap views from the wrong places":"Far from home",`Impressions cost ${M(s.cpm)} per thousand, but few of these people will order a painting from your studio. Start close to home, then expand.`,55);
+  if(f.aud==="lookalike"&&+f.buyers<100)add("info","Too few buyers for a good lookalike",`With ${num(+f.buyers)} buyers, Meta has little to copy. Upload your newsletter list too, or use Advantage+ audience until you have 100+ buyers.`,50);
+  if(f.place==="reels"&&!["video","reel"].includes(f.fmt))add("info","Still image in a video place","Stories and Reels are full-screen video. A still painting gets skipped there. Use a vertical video, or let Advantage+ placements choose.",52);
+  if(T.pur>0&&T.pur<8)add("info","Small numbers, big luck",`${T.pur} sale${T.pur==1?"":"s"} is too few to judge. Run the same settings again and see how much the result moves. Decide on trends, not single runs.`,45);
+  if(T.pur===0&&T.lpv>50)add("info","Visitors, but no sales yet",`${num(T.lpv)} people saw your page. At your price, expect about one sale per ${num(1/Math.max(s.expCVR,1e-6))} visitors. Run longer, add an offer, or retarget these visitors.`,58);
+  if(s.roas>s.be&&T.pur>=3)add("good","This makes money",`ROAS ${num(s.roas,2)} is above your break-even of ${num(s.be,2)}. Scale slowly: raise the budget about 20% every few days so learning isn't reset.`,95);
+  return t.sort((a,b)=>b.p-a.p);
+}
+
+/* ---------- render ---------- */
+function headline(s){
+  const T=s.T;
+  if(T.pur===0)return s.f.obj==="sales"?`No sales yet, from ${num(T.lpv)} visits to your site`:`${num(s.reach)} people reached, no paintings sold`;
+  if(s.profit>0)return `Profitable: every ${unit(1,cur(),0)} spent brought back ${unit(s.roas,cur(),2)} in sales`;
+  return `Losing money: you need a ROAS of ${num(s.be,2)} and got ${num(s.roas,2)}`;
+}
+function render(s){
+  const out=$("out");
+  if(s.error){out.innerHTML=`<div class="err"><h3>Can't run this campaign</h3><p style="margin-top:6px">${esc(s.error)}</p></div>`;return}
+  const T=s.T,tips=coach(s),st=s.status==="Learning limited"?"limited":s.status;
+  const funnel=[["Impressions",T.imp],["Link clicks",T.clk],["Page views",T.lpv],["Add to cart",T.atc],["Purchases",T.pur]];
+  const mx=Math.log10(Math.max(T.imp,10));
+  out.innerHTML=`
+<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center"><span class="status ${st}"><i></i>${esc(s.status)}</span><span class="note">Run ${runs.length} · ${s.f.days} days · ${esc(label(s.f))}</span></div>
+<h2>${esc(headline(s))}</h2>
+<div class="hero">
+ <div><div class="big ${s.profit<0?"neg":"pos"}">${money(s.profit)}</div><p class="bigl">Profit after ad spend and the cost of the art (${num(s.margin*100)}% margin)</p></div>
+ <div class="two">
+  <div><b class="${T.pur&&s.roas<s.be?"neg":""}">${T.pur?num(s.roas,2):"–"}</b><small>ROAS · break-even ${num(s.be,2)}</small></div>
+  <div><b>${T.pur?money(s.cpa):"–"}</b><small>Cost per purchase · ${T.pur} sold</small></div>
+ </div>
+</div>
+<div class="row">
+ <div>Spent<b>${money(T.spend)}</b></div><div>Revenue<b>${money(T.rev)}</b></div><div>Reach<b>${num(s.reach)}</b></div><div>Frequency<b>${num(s.freq,1)}</b></div><div>CPM<b>${money(s.cpm)}</b></div><div>CTR (link)<b>${pct(s.ctr)}</b></div><div>CPC<b>${T.clk?money(s.cpc):"–"}</b></div><div>Conversion rate<b>${pct(s.cvr)}</b></div>
+</div>
+<div class="cols">
+ <div><h3 style="margin-bottom:14px">What the coach says</h3><div class="coach">${tips.slice(0,3).map(tipH).join("")}
+ ${tips.length>3?`<details><summary>${tips.length-3} more note${tips.length>4?"s":""}</summary><div class="coach" style="margin-top:12px">${tips.slice(3).map(tipH).join("")}</div></details>`:""}</div></div>
+ <div>
+  <h3 style="margin-bottom:14px">Where people dropped off</h3>
+  <div class="fun">${funnel.map(([n,v],i)=>`<div class="fr"><span>${n}</span><div class="bar"><span style="width:${v>0?Math.max(4,Math.log10(Math.max(v,1))/mx*100):0}%">${num(v)}</span></div>${i?`<em>${funnel[i-1][1]?pct(v/funnel[i-1][1],1):"–"} of the step before</em>`:""}</div>`).join("")}</div>
+  <p class="note" style="margin-top:8px">Bars use a log scale so small steps stay visible.</p>
+  <h3 style="margin:26px 0 10px">Spend and sales, day by day</h3>
+  <svg id="chart" aria-label="Cumulative spend and revenue by day"></svg>
+  <div class="legend"><span><i style="background:var(--ink)"></i>Total spent</span><span><i style="background:var(--blue)"></i>Total revenue</span><span><i style="background:var(--yel);height:10px"></i>Sale that day</span></div>
+ </div>
+</div>`;
+  draw();
+  const c=$("chart");if(c)chartRO.observe(c);
+}
+let chartRO;
+const tipH=t=>`<div class="tipc ${t.k}"><h3><i></i>${esc(t.h)}</h3><p>${esc(t.b)}</p></div>`;
+function draw(){
+  const svg=$("chart");if(!svg||!last||!last.days)return;
+  const W=svg.clientWidth||600,H=240,pl=8,pr=8,pt=14,pb=26,dd=last.days,n=dd.length;
+  const mx=Math.max(...dd.map(d=>Math.max(d.cS,d.cR)),1);
+  const x=i=>pl+(W-pl-pr)*(n>1?i/(n-1):.5),y=v=>pt+(H-pt-pb)*(1-v/mx);
+  const line=k=>dd.map((d,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(d[k]).toFixed(1)).join("");
+  let g=`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--line)"/>`;
+  if(last.exit)g+=`<rect x="${pl}" y="${pt}" width="${x(last.exit-1)-pl}" height="${H-pt-pb}" fill="var(--wall)"/><text x="${pl+6}" y="${pt+14}" font-size="13" fill="var(--mut)">Learning</text>`;
+  dd.forEach((d,i)=>{if(d.pur)g+=`<rect x="${x(i)-5}" y="${H-pb-8*Math.min(d.pur,4)}" width="10" height="${8*Math.min(d.pur,4)}" rx="2" fill="var(--yel)"/>`});
+  g+=`<path d="${line("cS")}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="${line("cR")}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;
+  const L=dd[n-1];
+  g+=`<text x="${last.exit?x(last.exit-1)+6:pl+4}" y="${pt+14}" font-size="13" fill="var(--mut)">Top: ${esc(money(mx))}</text>`;
+  g+=`<text x="${pl}" y="${H-6}" font-size="13" fill="var(--mut)">Day 1</text><text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="13" fill="var(--mut)">Day ${n}</text>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+chartRO=new ResizeObserver(()=>draw());
+
+const OBN={awareness:"Awareness",traffic:"Traffic",engagement:"Engagement",sales:"Sales"};
+const AUN={broad:"Broad",interests:"Interests",retarget:"Retargeting",lookalike:"Lookalike"};
+const FMN={single:"Painting photo",room:"On a wall",carousel:"Carousel",video:"Process video",reel:"Reel"};
+const LCN={dk:"Denmark",nordics:"Nordics",eu:"EU",us:"US",world:"Worldwide"};
+function label(f){return `${OBN[f.obj]}${f.obj==="sales"?" ("+({purchase:"purchase",atc:"add to cart",lpv:"page view"})[f.event]+")":""} · ${AUN[f.aud]}, ${LCN[f.loc]} · ${FMN[f.fmt]}${f.offer!=="none"?" · "+(f.offer==="ship"?"free shipping":"10% off"):""}${f.dest!=="product"?" · to "+f.dest:""}`}
+
+function renderLog(){
+  if(!runs.length){$("logt").innerHTML=`<p class="note">No runs yet.</p>`;return}
+  $("logt").innerHTML=`<table class="stack"><thead><tr><th>#</th><th>Setup</th><th>Spent</th><th>Sold</th><th>Cost per sale</th><th>ROAS</th><th>Profit</th><th></th></tr></thead><tbody>${runs.slice().reverse().map(r=>`<tr class="${r===runs[runs.length-1]?"cur":""}"><td>${r.n}</td><td class="lab">${esc(r.label)} · ${esc(money(r.budE))}/day, ${r.days} d</td><td>${money(r.spend)}</td><td>${r.pur}</td><td>${r.pur?money(r.cpa):"–"}</td><td class="${r.pur&&r.roas>=r.be?"pos":r.pur?"neg":""}">${r.pur?num(r.roas,2):"–"}</td><td class="${r.profit<0?"neg":"pos"}">${money(r.profit)}</td><td><button class="ghost" type="button" data-load="${r.n}">Load</button></td></tr>`).join("")}</tbody></table>`;
+}
+function renderChal(){
+  let nextSet=false;
+  $("chal").innerHTML=CHAL.map(c=>{
+    const done=runs.some(r=>c.ok(r,runs));let cls=done?"done":"";
+    if(!done&&!nextSet){cls="next";nextSet=true}
+    return `<div class="ch ${cls}"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><small>${done?"Done":cls==="next"?"Try this next":"Not yet"}</small></div>`;
+  }).join("");
+}
+
+function runIt(){
+  const f=F(),seed=(Math.random()*1e9)|0,s=sim(f,seed);
+  last=s;
+  if(!s.error){
+    runs.push({n:(runs.at(-1)?.n||0)+1,seed,f,label:label(f),budE:(+f.budget||0)/RATE[f.cur],days:+f.days,spend:s.T.spend,pur:s.T.pur,cpa:s.cpa,roas:s.roas,be:s.be,profit:s.profit,status:s.status,obj:f.obj,aud:f.aud});
+    if(runs.length>60)runs=runs.slice(-60);
+    save();
+  }
+  render(s);renderLog();renderChal();
+  const c=$("chart");if(c)chartRO.observe(c);
+}
+function save(){try{localStorage.setItem("metasim.runs",JSON.stringify(runs))}catch(e){}}
+
+/* ---------- events ---------- */
+$("builder").addEventListener("change",e=>{
+  if(e.target.id==="cur"){
+    const prev=$("cur").dataset.prev||"DKK",nw=e.target.value,k=RATE[nw]/RATE[prev];
+    $("budget").value=Math.round(+$("budget").value*k);$("price").value=Math.round(+$("price").value*k/10)*10;
+    $("cur").dataset.prev=nw;
+    if(last&&!last.error)render(last);renderLog();
+  }
+  tips();preview();
+});
+$("builder").addEventListener("input",e=>{if(["price","budget","margin"].includes(e.target.id)){tips();preview()}});
+$("builder").addEventListener("submit",e=>e.preventDefault());
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.id)));
+function showTab(id){document.querySelectorAll(".tabs button").forEach(b=>{const on=b.id===id;b.setAttribute("aria-selected",on);$(b.dataset.p).hidden=!on})}
+document.querySelectorAll("[data-pre]").forEach(b=>b.addEventListener("click",()=>{setF(PRE[b.dataset.pre]);tips();preview()}));
+$("run").addEventListener("click",()=>{runIt();$("results").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+$("logt").addEventListener("click",e=>{const n=e.target.dataset?.load;if(!n)return;const r=runs.find(x=>x.n==n);if(r){const c=cur();setF({...r.f,cur:r.f.cur});$("cur").dataset.prev=r.f.cur;tips();preview();window.scrollTo({top:0,behavior:"auto"})}});
+$("clear").addEventListener("click",()=>{runs=[];save();renderLog();renderChal()});
+
+function start(d){
+  d=d||{};
+  try{if(!d.runs){const s=localStorage.getItem("metasim.runs");if(s)d.runs=JSON.parse(s)}}catch(e){}
+  if(Array.isArray(d.runs))runs=d.runs;
+  if(d.f)setF(d.f);
+  $("cur").dataset.prev=$("cur").value;
+  if(d.tab)showTab(d.tab);
+  tips();preview();
+  if(runs.length){
+    const lr=runs.at(-1);last=sim(lr.f,lr.seed||1);
+    render(last);chartRO.observe($("chart"));renderLog();renderChal();
+  }else runIt();
+  window.claude?.hot?.snapshot?.(()=>({f:F(),runs,tab:document.querySelector('.tabs [aria-selected="true"]')?.id}));
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
