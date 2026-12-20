@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meta ads simulator</title>
-<meta name="claude:search" content="A practice simulator for Meta (Facebook and Instagram) ads, set up for an artist selling paintings online. You build a campaign — objective, audience, placements, ad format, offer and landing page — see a live ad preview, and simulate days of results with spend, clicks, purchases, ROAS and profit. A coach explains what went wrong, a log compares experiments, and challenges teach the learning phase, retargeting and break-even. Like a sandbox version of Ads Manager.">
+<meta name="claude:search" content="A practice simulator for Meta (Facebook and Instagram) ads, set up for an artist selling paintings online. You build a campaign — objective, audience, placements, ad format, offer and landing page — see a live ad preview, and simulate days of results with spend, clicks, purchases, ROAS and profit. A Valentine's Day season adds gift buyers, rising ad costs and a shipping cut-off. A coach explains what went wrong, a log compares experiments, and challenges teach the learning phase, retargeting and break-even. Like a sandbox version of Ads Manager.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,6 +34,7 @@ p{margin:0}
 @media(max-width:560px){.pane{grid-template-columns:minmax(0,1fr)}}
 .fld{display:flex;flex-direction:column;gap:6px}
 .fld.wide{grid-column:1/-1}
+.fld[hidden]{display:none}
 label{font-weight:600;font-size:15px}
 select,input[type=number]{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .chk{flex-direction:row;align-items:center;gap:12px;min-height:44px}
@@ -148,6 +149,11 @@ tbody tr.cur{background:var(--wall)}
 </div>
 
 <div class="pane" id="p-camp" role="tabpanel">
+<div class="fld wide"><label for="season">Season</label>
+<select id="season"><option value="none" selected>Any time of year</option><option value="val">Valentine's Day (ends 14 February)</option></select><p class="tip" id="tip-season"></p></div>
+<div class="fld vonly" hidden><label for="cutoff">Last order date for delivery by the 14th</label>
+<select id="cutoff"><option value="8">8 February (standard post)</option><option value="10" selected>10 February (tracked parcel)</option><option value="12">12 February (express courier)</option></select><p class="tip" id="tip-cutoff"></p></div>
+<div class="fld chk vonly" hidden><input type="checkbox" id="giftcard"><label for="giftcard">Sell a digital gift card to late shoppers</label></div>
 <div class="fld wide"><label for="obj">Campaign objective</label>
 <select id="obj"><option value="awareness">Awareness</option><option value="traffic">Traffic</option><option value="engagement">Engagement</option><option value="sales" selected>Sales</option></select><p class="tip" id="tip-obj"></p></div>
 <div class="fld"><label for="event">Conversion event</label>
@@ -156,7 +162,7 @@ tbody tr.cur{background:var(--wall)}
 <div class="fld"><label for="budget">Daily budget (<span class="cs">kr</span>)</label>
 <input type="number" id="budget" min="1" step="1" value="150"><p class="tip" id="tip-budget"></p></div>
 <div class="fld"><label for="days">Run for</label>
-<select id="days"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select><p class="tip">Meta needs about a week to learn. Judge a campaign after 7 days, not 2.</p></div>
+<select id="days"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select><p class="tip" id="tip-days">Meta needs about a week to learn. Judge a campaign after 7 days, not 2.</p></div>
 </div>
 
 <div class="pane" id="p-aud" role="tabpanel" hidden>
@@ -165,7 +171,7 @@ tbody tr.cur{background:var(--wall)}
 <div class="fld"><label for="age">Age</label>
 <select id="age"><option value="18">18 – 65+</option><option value="25" selected>25 – 65+</option><option value="35">35 – 65+</option><option value="45">45 – 65+</option></select><p class="tip" id="tip-age"></p></div>
 <div class="fld wide"><label for="aud">Audience</label>
-<select id="aud"><option value="broad" selected>Advantage+ audience (broad)</option><option value="interests">Interests: art, painting, interior design</option><option value="retarget">Retargeting: site visitors, last 30 days</option><option value="lookalike">Lookalike: 1% like my buyers</option></select><p class="tip" id="tip-aud"></p></div>
+<select id="aud"><option value="broad" selected>Advantage+ audience (broad)</option><option value="interests">Interests: art, painting, interior design</option><option value="retarget">Retargeting: site visitors, last 30 days</option><option value="lookalike">Lookalike: 1% like my buyers</option><option value="gift">Gift buyers: in a relationship, interested in gifts and home</option></select><p class="tip" id="tip-aud"></p></div>
 <div class="fld wide"><label for="place">Placements</label>
 <select id="place"><option value="adv" selected>Advantage+ placements (automatic)</option><option value="feeds">Feeds only</option><option value="reels">Stories and Reels only</option></select><p class="tip" id="tip-place"></p></div>
 </div>
@@ -174,9 +180,9 @@ tbody tr.cur{background:var(--wall)}
 <div class="fld"><label for="fmt">Format</label>
 <select id="fmt"><option value="single">Single image: the painting</option><option value="room" selected>Single image: painting on a wall</option><option value="carousel">Carousel: several paintings</option><option value="video">Video: painting process</option><option value="reel">Reel: vertical video</option></select><p class="tip" id="tip-fmt"></p></div>
 <div class="fld"><label for="hook">Ad text angle</label>
-<select id="hook"><option value="price">Title, size and price</option><option value="story">The story behind it</option><option value="room" selected>Picture it in your home</option><option value="scarcity">Only one original</option></select><p class="tip" id="tip-hook"></p></div>
+<select id="hook"><option value="price">Title, size and price</option><option value="story">The story behind it</option><option value="room" selected>Picture it in your home</option><option value="scarcity">Only one original</option><option value="valentine">Valentine's gift that lasts</option></select><p class="tip" id="tip-hook"></p></div>
 <div class="fld"><label for="offer">Offer</label>
-<select id="offer"><option value="none" selected>No offer</option><option value="ship">Free shipping</option><option value="disc">10% off</option></select><p class="tip" id="tip-offer"></p></div>
+<select id="offer"><option value="none" selected>No offer</option><option value="ship">Free shipping</option><option value="disc">10% off</option><option value="wrap">Free gift wrapping and a card</option></select><p class="tip" id="tip-offer"></p></div>
 <div class="fld"><label for="cta">Button</label>
 <select id="cta"><option value="shop" selected>Shop now</option><option value="learn">Learn more</option></select><p class="tip" id="tip-cta"></p></div>
 <div class="fld wide"><label for="dest">Link goes to</label>
@@ -203,6 +209,7 @@ tbody tr.cur{background:var(--wall)}
 <button type="button" data-pre="starter">Solid starter</button>
 <button type="button" data-pre="interests">Art lovers</button>
 <button type="button" data-pre="retarget">Retargeting</button>
+<button type="button" data-pre="valentine">Valentine's</button>
 </div>
 </form>
 
@@ -265,27 +272,31 @@ obj:{awareness:"Shows your ad to as many people as possible, cheaply. Meta looks
 event:{purchase:"The strongest signal, but Meta wants about 50 purchases a week to finish learning. Hard with paintings.",atc:"Happens about 4× as often as a purchase, so Meta learns faster while still aiming near buyers.",lpv:"Easiest to finish learning. Meta finds people who actually load your page."},
 loc:{dk:"Small market and pricier ads, but buyers trust a local artist and shipping is easy.",nordics:"A bigger pool of similar buyers, and shipping is still simple.",eu:"Cheaper reach, but shipping and returns put some buyers off.",us:"A huge market with expensive ads, and shipping a painting overseas costs a lot.",world:"The cheapest impressions, mostly in countries where few people will buy and ship a painting."},
 age:{"18":"Everyone. Younger people click but rarely buy original art.","25":"Leaves out students while keeping most buyers.","35":"Fewer people, more buying power.","45":"The smallest group, and the most likely to buy original art."},
-aud:{broad:"You give Meta almost no limits and its algorithm finds buyers. Works best with the Sales objective and a working pixel.",interests:"People interested in art, painting, galleries and interior design. Smaller and pricier, but a closer fit.",retarget:"People who visited your site in the last 30 days. The warmest audience: needs the pixel, and is only as big as your traffic.",lookalike:"People similar to your past buyers. Needs about 100 buyers, or a customer list, to work well."},
+aud:{broad:"You give Meta almost no limits and its algorithm finds buyers. Works best with the Sales objective and a working pixel.",interests:"People interested in art, painting, galleries and interior design. Smaller and pricier, but a closer fit.",retarget:"People who visited your site in the last 30 days. The warmest audience: needs the pixel, and is only as big as your traffic.",lookalike:"People similar to your past buyers. Needs about 100 buyers, or a customer list, to work well.",gift:"People in a relationship who are interested in gifts, jewellery and home decor. Strong around Valentine's Day, ordinary the rest of the year."},
 place:{adv:"Meta puts the ad wherever results are cheapest: Feeds, Stories, Reels and more.",feeds:"Only Facebook and Instagram feeds. Pricier, but the painting is seen large and still.",reels:"Only Stories and Reels: cheap and full-screen. Still images do poorly here; video does well."},
 fmt:{single:"The painting on its own. Clean, but people can't judge its size.",room:"The painting on a wall. Buyers see the size and imagine it at home.",carousel:"Several paintings to swipe. Good for showing a collection.",video:"A short clip of you painting. Stops the scroll and builds trust in the artist.",reel:"A vertical video made for Reels and Stories."},
-hook:{price:"Price up front means fewer clicks, but the people who click can afford it.",story:"The story draws curiosity clicks, not all from buyers.",room:"Helps people picture the painting at home.",scarcity:"Reminds people an original is one of a kind."},
-offer:{none:"Full price, full margin.",ship:"Removes a common reason to hesitate. Costs you about 4 points of margin.",disc:"More clicks and sales, but every sale brings in 10% less."},
+hook:{price:"Price up front means fewer clicks, but the people who click can afford it.",story:"The story draws curiosity clicks, not all from buyers.",room:"Helps people picture the painting at home.",scarcity:"Reminds people an original is one of a kind.",valentine:"Speaks to people hunting for a gift. Strong in early February, strange at any other time."},
+offer:{none:"Full price, full margin.",ship:"Removes a common reason to hesitate. Costs you about 4 points of margin.",disc:"More clicks and sales, but every sale brings in 10% less.",wrap:"Makes the painting an easy gift. Costs you about 1.5 points of margin."},
 cta:{shop:"Tells people they are going to a shop. Fewer, more serious clicks.",learn:"Softer, so more clicks, but more of them are just browsing."},
+season:{none:"Normal demand: costs and buyers stay steady through the month.",val:"The campaign ends on 14 February. Gift buyers arrive early in the month, ads get pricier as the day nears, and sales stop once parcels can't arrive in time."},
+cutoff:{"8":"Cheapest shipping, but your selling window closes soonest.","10":"Tracked parcels cost you about 1 point of margin.","12":"A courier costs about 4 points of margin, but gives you 4 more selling days."},
 dest:{product:"Straight to the painting with a buy button. The fewest steps to buy.",collection:"People have to find the painting again. Fine after a carousel.",home:"People land somewhere general and most leave without finding the painting."}
 };
-const AD={price:"“Harbour at Dusk”. Original acrylic on canvas, 80 × 100 cm. {p}.",story:"I painted this over three winter weeks, chasing the last light over the harbour. An original, signed on the back.",room:"Imagine this above your sofa. Original painting, 80 × 100 cm, ready to hang.",scarcity:"One original. When it's sold, it's gone. Signed, 80 × 100 cm, ships in 3 days."};
+const AD={price:"“Harbour at Dusk”. Original acrylic on canvas, 80 × 100 cm. {p}.",story:"I painted this over three winter weeks, chasing the last light over the harbour. An original, signed on the back.",room:"Imagine this above your sofa. Original painting, 80 × 100 cm, ready to hang.",scarcity:"One original. When it's sold, it's gone. Signed, 80 × 100 cm, ships in 3 days.",valentine:"Roses wilt in a week. Give them an original painting to love for years. Order by {c} February for delivery before Valentine's Day."};
 const PRE={
-mistake:{obj:"traffic",pixel:false,loc:"world",age:"18",aud:"broad",place:"adv",fmt:"single",hook:"story",offer:"none",cta:"learn",dest:"home",speed:"ok"},
-starter:{obj:"sales",event:"purchase",pixel:true,loc:"dk",age:"25",aud:"broad",place:"adv",fmt:"room",hook:"room",offer:"none",cta:"shop",dest:"product",speed:"fast"},
-interests:{obj:"sales",event:"atc",pixel:true,loc:"nordics",age:"35",aud:"interests",place:"feeds",fmt:"video",hook:"story",offer:"ship",cta:"shop",dest:"product",speed:"fast"},
-retarget:{obj:"sales",event:"purchase",pixel:true,loc:"dk",age:"25",aud:"retarget",place:"adv",fmt:"carousel",hook:"scarcity",offer:"ship",cta:"shop",dest:"collection",speed:"fast"}
+mistake:{season:"none",obj:"traffic",pixel:false,loc:"world",age:"18",aud:"broad",place:"adv",fmt:"single",hook:"story",offer:"none",cta:"learn",dest:"home",speed:"ok"},
+starter:{season:"none",obj:"sales",event:"purchase",pixel:true,loc:"dk",age:"25",aud:"broad",place:"adv",fmt:"room",hook:"room",offer:"none",cta:"shop",dest:"product",speed:"fast"},
+interests:{season:"none",obj:"sales",event:"atc",pixel:true,loc:"nordics",age:"35",aud:"interests",place:"feeds",fmt:"video",hook:"story",offer:"ship",cta:"shop",dest:"product",speed:"fast"},
+retarget:{season:"none",obj:"sales",event:"purchase",pixel:true,loc:"dk",age:"25",aud:"retarget",place:"adv",fmt:"carousel",hook:"scarcity",offer:"ship",cta:"shop",dest:"collection",speed:"fast"},
+valentine:{season:"val",cutoff:"10",giftcard:true,days:"30",obj:"sales",event:"atc",pixel:true,loc:"dk",age:"25",aud:"gift",place:"adv",fmt:"room",hook:"valentine",offer:"wrap",cta:"shop",dest:"product",speed:"fast"}
 };
 const CHAL=[
 {t:"Make a sale",d:"Get at least one purchase from a campaign of 14 days or more.",ok:r=>r.days>=14&&r.pur>=1},
 {t:"Finish learning",d:"End a Sales campaign with the status Active. Hint: look at the conversion event.",ok:r=>r.status==="Active"&&r.obj==="sales"},
 {t:"Spot the cheap-click trap",d:"Run Traffic and Sales at the same daily budget, then compare cost per purchase in the log.",ok:(r,all)=>r.obj==="traffic"&&all.some(b=>b.obj==="sales"&&Math.abs(b.budE-r.budE)<.01)},
 {t:"Beat break-even",d:"Get a ROAS above your break-even over a 30-day campaign.",ok:r=>r.days===30&&r.roas>r.be},
-{t:"Warm audience",d:"Run a retargeting campaign with a ROAS above 3.",ok:r=>r.aud==="retarget"&&r.roas>3}
+{t:"Warm audience",d:"Run a retargeting campaign with a ROAS above 3.",ok:r=>r.aud==="retarget"&&r.roas>3},
+{t:"Valentine's rush",d:"Run a Valentine's campaign that beats break-even. Hint: start early and plan for the shipping cut-off.",ok:r=>r.f?.season==="val"&&r.pur>0&&r.roas>r.be}
 ];
 
 let runs=[],last=null,gid=0;
@@ -299,6 +310,8 @@ const unit=(v,c=cur(),d)=>{d=d??(Math.abs(v)<20?2:0);const n=new Intl.NumberForm
 const money=(eur,c=cur())=>unit(eur*RATE[c],c);
 const num=(v,d=0)=>new Intl.NumberFormat("en-GB",{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
 const pct=(v,d=2)=>num(v*100,d)+"%";
+function dl(fd){return fd<=0?`${31+fd} Jan`:`${fd} Feb`}
+const marginCut=f=>({ship:.04,wrap:.015}[f.offer]||0)+(f.season==="val"?({"8":0,"10":.01,"12":.04}[f.cutoff]||0):0);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function tips(){
@@ -306,38 +319,44 @@ function tips(){
   for(const k in TIPS){const t=$("tip-"+k);if(t)t.textContent=TIPS[k][f[k]]||""}
   $("event").disabled=f.obj!=="sales";
   if(f.obj!=="sales")$("tip-event").textContent="Only used by the Sales objective.";
-  const m=Math.max(5,+f.margin||70)/100,be=1/(m-(f.offer==="ship"?.04:0));
+  const m=Math.max(5,+f.margin||70)/100,be=1/Math.max(.05,m-marginCut(f));
   $("tip-margin").textContent=`Covers materials, framing, packaging and shipping. Your break-even ROAS: ${num(be,2)}.`;
   const bE=(+f.budget||0)/RATE[f.cur];
   $("tip-budget").textContent=bE<5?"Very low: Meta will barely get going.":bE<15?"Enough to learn, slowly.":bE<50?"A sensible test budget.":"Plenty to test with.";
+  const val=f.season==="val";
+  document.querySelectorAll(".vonly").forEach(e=>e.hidden=!val);
+  $("tip-days").textContent=val?`Runs ${dl(15-(+f.days))} – 14 Feb. Meta needs about a week to learn, so start early.`:"Meta needs about a week to learn. Judge a campaign after 7 days, not 2.";
   document.querySelectorAll(".cs").forEach(s=>s.textContent={DKK:"kr",EUR:"€",USD:"$"}[f.cur]);
 }
 
 /* ---------- painting ---------- */
-const PAL=[["#f6a35b","#e0584a","#30428f","#14205a","#ffd27a"],["#a9d6ec","#f3dcb4","#3d82a8","#1b4a6b","#fff3d6"],["#8a8fa6","#d2a57c","#3b4a5e","#1f2833","#f1c48d"]];
+const PAL=[["#f6a35b","#e0584a","#30428f","#14205a","#ffd27a"],["#a9d6ec","#f3dcb4","#3d82a8","#1b4a6b","#fff3d6"],["#8a8fa6","#d2a57c","#3b4a5e","#1f2833","#f1c48d"],["#f6b3ae","#e2627c","#7a2f5b","#3f1838","#ffe1c4"]];
 function art(v=0,attr=""){
-  const c=PAL[v%3],id="g"+(++gid);
+  const c=PAL[v%PAL.length],id="g"+(++gid);
   return `<svg ${attr} viewBox="0 0 80 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Painting of a harbour"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="80" height="64" fill="url(#${id})"/><path d="M6 16q14-6 30 0M40 26q16-5 34 1M2 36q12-4 24 0" stroke="#fff" stroke-opacity=".28" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="54" cy="44" r="9" fill="${c[4]}"/><path d="M0 56q10-8 20-3t18-4 22 2 20-3V64H0z" fill="${c[3]}" opacity=".55"/><path d="M0 60q20-6 40-1t40-3v44H0z" fill="${c[2]}"/><path d="M0 74q25-6 50 1t30-4v29H0z" fill="${c[3]}"/><path d="M45 63h18M48 67h12M51 71h7" stroke="${c[4]}" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><path d="M14 70h18l-3 4H17z" fill="#15151c"/><path d="M22 69V50l9 18z" fill="#f4efe6"/><path d="M21 69V54l-6 14z" fill="#e8e2d6"/><path d="M60 82h12l-2 3h-8z" fill="#15151c"/><path d="M65 81V70l5 11z" fill="#f4efe6"/></svg>`;
 }
-function room(){
-  return `<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Painting hanging above a sofa"><rect width="100" height="125" fill="#e6e1d8"/><rect y="98" width="100" height="27" fill="#b99b7a"/><rect y="96" width="100" height="3" fill="#f4f1ea"/><rect x="31" y="15" width="38" height="47" fill="#2a2622"/>${art(0,'x="33" y="17" width="34" height="43"')}<path d="M24 64l26 2 26-2" stroke="#000" stroke-opacity=".08" stroke-width="2" fill="none"/><rect x="14" y="72" width="72" height="22" rx="6" fill="#3e5a6e"/><rect x="18" y="66" width="64" height="14" rx="5" fill="#4b6a80"/><rect x="10" y="74" width="10" height="20" rx="4" fill="#35505f"/><rect x="80" y="74" width="10" height="20" rx="4" fill="#35505f"/><rect x="22" y="92" width="3" height="7" fill="#2a2622"/><rect x="75" y="92" width="3" height="7" fill="#2a2622"/><rect x="26" y="70" width="12" height="9" rx="3" fill="#f6b800"/><path d="M90 98c-1-10-6-16-3-26m3 26c2-9 8-14 5-24m-5 24c-4-7-9-9-10-17" stroke="#3f7d4f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M84 98h12l-2 8h-8z" fill="#d06a3c"/></svg>`;
+function room(v=0){
+  return `<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Painting hanging above a sofa"><rect width="100" height="125" fill="#e6e1d8"/><rect y="98" width="100" height="27" fill="#b99b7a"/><rect y="96" width="100" height="3" fill="#f4f1ea"/><rect x="31" y="15" width="38" height="47" fill="#2a2622"/>${art(v,'x="33" y="17" width="34" height="43"')}<path d="M24 64l26 2 26-2" stroke="#000" stroke-opacity=".08" stroke-width="2" fill="none"/><rect x="14" y="72" width="72" height="22" rx="6" fill="#3e5a6e"/><rect x="18" y="66" width="64" height="14" rx="5" fill="#4b6a80"/><rect x="10" y="74" width="10" height="20" rx="4" fill="#35505f"/><rect x="80" y="74" width="10" height="20" rx="4" fill="#35505f"/><rect x="22" y="92" width="3" height="7" fill="#2a2622"/><rect x="75" y="92" width="3" height="7" fill="#2a2622"/><rect x="26" y="70" width="12" height="9" rx="3" fill="#f6b800"/><path d="M90 98c-1-10-6-16-3-26m3 26c2-9 8-14 5-24m-5 24c-4-7-9-9-10-17" stroke="#3f7d4f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M84 98h12l-2 8h-8z" fill="#d06a3c"/></svg>`;
 }
 function preview(){
   const f=F(),p=money((+f.price||0)/RATE[f.cur]);
-  let text=AD[f.hook].replace("{p}",p);
+  let text=AD[f.hook].replace("{p}",p).replace("{c}",f.season==="val"?f.cutoff:"10");
+  const vv=f.hook==="valentine"?3:0;
   if(f.offer==="ship")text+=" Free shipping this month.";
   if(f.offer==="disc")text+=" 10% off your first painting.";
+  if(f.offer==="wrap")text+=" Free gift wrapping and a handwritten card.";
+  if(f.season==="val"&&f.giftcard)text+=" Running late? Send a gift card instantly.";
   const cta=f.cta==="shop"?"Shop now":"Learn more";
   const head=`<div class="ph"><span class="av"></span><div><b>Your Studio</b><small>Sponsored</small></div></div>`;
-  const foot=(h=`Harbour at Dusk · original painting`)=>`<div class="pf"><div><small>yourstudio.com</small><b>${esc(h)}</b></div><span class="cta">${cta}</span></div>`;
+  const foot=(h=f.hook==="valentine"?"A Valentine's gift that lasts":"Harbour at Dusk · original painting")=>`<div class="pf"><div><small>yourstudio.com</small><b>${esc(h)}</b></div><span class="cta">${cta}</span></div>`;
   let h;
   if(f.fmt==="reel"){
-    h=`<div style="padding:0 14px"><div class="reel">${art(0)}<div class="ov"><b>Your Studio</b> · Sponsored<br>${esc(text)}<span class="cta">${cta}</span></div></div></div>`;
+    h=`<div style="padding:0 14px"><div class="reel">${art(vv)}<div class="ov"><b>Your Studio</b> · Sponsored<br>${esc(text)}<span class="cta">${cta}</span></div></div></div>`;
   }else if(f.fmt==="carousel"){
     const t=["Harbour at Dusk","Morning Tide","Before the Storm"];
-    h=head+`<p class="pt">${esc(text)}</p><div class="car">${t.map((n,i)=>`<div><div class="media sq">${art(i)}</div>${foot(n)}</div>`).join("")}</div>`;
+    h=head+`<p class="pt">${esc(text)}</p><div class="car">${t.map((n,i)=>`<div><div class="media sq">${art(i?i:vv)}</div>${foot(n)}</div>`).join("")}</div>`;
   }else{
-    const m=f.fmt==="room"?room():art(0);
+    const m=f.fmt==="room"?room(vv):art(vv);
     const v=f.fmt==="video"?`<span class="play"><i></i></span><span class="dur">0:14</span>`:"";
     h=head+`<p class="pt">${esc(text)}</p><div class="media">${m}${v}</div>`+foot();
   }
@@ -352,7 +371,7 @@ function sim(f,seed){
   const r=RATE[f.cur],B=Math.max(0,+f.budget||0)/r,P=Math.max(1,+f.price||1)/r,D=+f.days,warn=[];
   const LOC={dk:[9,4.2e6,1],nordics:[8,1.8e7,.9],eu:[6.5,3e8,.7],us:[13,2.3e8,.45],world:[3.5,2.5e9,.2]}[f.loc];
   const AGE={"18":[1,.75],"25":[.85,.9],"35":[.65,1.1],"45":[.48,1.25]}[f.age];
-  let AU={broad:[1,1,1,1],interests:[.1,1.15,1.15,1.1],retarget:[0,1.8,1.9,4.5],lookalike:[.01,1.05,1.1,1]}[f.aud].slice();
+  let AU={broad:[1,1,1,1],interests:[.1,1.15,1.15,1.1],retarget:[0,1.8,1.9,4.5],lookalike:[.01,1.05,1.1,1],gift:[.08,1.1,1.1,1]}[f.aud].slice();
   let A=LOC[1]*AGE[0]*AU[0];
   if(f.aud==="retarget")A=f.pixel?(+f.visitors||0)*.6:0;
   if(f.aud==="lookalike"){const q=Math.min(1,(+f.buyers||0)/100);AU[3]=1+.6*q;}
@@ -362,9 +381,9 @@ function sim(f,seed){
   const vid=f.fmt==="reel"?(f.place==="reels"?1.35:f.place==="feeds"?.8:1.1):f.fmt==="video"?(f.place==="reels"?1.2:1):(f.place==="reels"?.85:1);
   const OB={awareness:[.55,.45,.35,.9],traffic:[.9,1.4,.45,.75],engagement:[.75,.6,.5,.85],sales:[1.2,1,1,1]}[f.obj];
   const FM={single:[.007,.95],room:[.01,1.15],carousel:[.0095,1.05],video:[.0115,1],reel:[.009,.95]}[f.fmt];
-  const HK={price:[.85,1.15],story:[1.15,1],room:[1.1,1.1],scarcity:[1.05,1.12]}[f.hook];
+  const HK={price:[.85,1.15],story:[1.15,1],room:[1.1,1.1],scarcity:[1.05,1.12],valentine:[1,1]}[f.hook];
   const CT={shop:[.95,1.1],learn:[1.08,.92]}[f.cta];
-  const OF={none:[1,1,1,0],ship:[1.06,1.15,1,.04],disc:[1.12,1.3,.9,0]}[f.offer];
+  const OF={none:[1,1,1,0],ship:[1.06,1.15,1,.04],disc:[1.12,1.3,.9,0],wrap:[1.03,1.05,1,.015]}[f.offer];
   const DS={product:1,collection:f.fmt==="carousel"?1:.85,home:.55}[f.dest];
   const SP={fast:[.9,1],ok:[.75,.88],slow:[.5,.65]}[f.speed];
   const priceF=Math.min(3,Math.pow(250/P,.7));
@@ -372,24 +391,34 @@ function sim(f,seed){
   const baseCPM=LOC[0]*AU[1]*PL[0]*OB[0];
   const baseCTR=FM[0]*AU[2]*PL[1]*vid*OB[1]*HK[0]*CT[0]*OF[0];
   const baseCVR=.005*priceF*AU[3]*LOC[2]*AGE[1]*OB[2]*FM[1]*HK[1]*CT[1]*OF[1]*DS*SP[1]*(salesNoPixel?.5:1);
-  const lpvRate=SP[0]*OB[3],aov=P*OF[2],margin=Math.max(.05,(+f.margin||70)/100-OF[3]);
+  const lpvRate=SP[0]*OB[3],aov=P*OF[2],margin=Math.max(.05,(+f.margin||70)/100-marginCut(f));
+  const val=f.season==="val",cut=+f.cutoff||10,gc=val&&!!f.giftcard,vh=f.hook==="valentine";
+  const gAng=Math.min(1.6,(vh?1:.35)+(f.aud==="gift"?.3:0)+(f.offer==="wrap"?.2:0)),giftFit=Math.max(.45,Math.min(1.5,Math.pow(300/P,.6)));
+  const seas=fd=>{
+    if(!val)return{cpm:1,ctr:vh?.8:1,cvr:vh?.7:1,after:false};
+    const cpm=fd<=0?1:1.1+.03*fd;
+    if(fd>cut)return{cpm,ctr:vh?.95:1,cvr:gc?.7:.2,after:true};
+    const dem=fd<=-7?1:fd<=0?1.15:1+1.1*Math.min(1,(fd+2)/8);
+    return{cpm,ctr:vh?(fd<=-7?.9:fd<=0?1.05:1.2):1,cvr:1+(dem-1)*gAng*giftFit,after:false};
+  };
+  let spendAfter=0,purAfter=0,cE=[],cL=[];
   const evt=f.obj==="sales"?f.event:f.obj==="traffic"?"lpv":f.obj==="awareness"?"reach":"eng";
   const EB={purchase:1.3,atc:1.15,lpv:1,reach:1,eng:1}[evt];
   const track=!salesNoPixel;
   let reach=0,status="Learning",exit=null,under=0,ev=[],days=[];
   const T={spend:0,imp:0,clk:0,lpv:0,atc:0,pur:0,rev:0,eng:0};
   for(let d=0;d<D;d++){
-    const sat=reach/A;
-    const cpm=baseCPM*Math.exp(gauss()*(status==="Active"?.08:.2))*(1+1.5*sat*sat);
+    const sat=reach/A,fd=d-D+15,S=seas(fd);
+    const cpm=S.cpm*baseCPM*Math.exp(gauss()*(status==="Active"?.08:.2))*(1+1.5*sat*sat);
     const want=B/cpm*1000,cap=A*1.4,imp=Math.min(want,cap);
     if(want>cap*1.05)under++;
     const spend=imp*cpm/1000,nr=imp*(1-sat)*.75;
     reach=Math.min(A,reach+nr);T.imp+=imp;
     const freq=T.imp/Math.max(reach,1),fat=Math.max(.3,Math.exp(-.16*Math.max(0,freq-2.5)));
     const lm=status==="Active"?EB:.9;
-    const clk=pois(imp*baseCTR*fat*Math.exp(gauss()*.1));
+    const clk=pois(imp*baseCTR*S.ctr*fat*Math.exp(gauss()*.1));
     const lpv=Math.min(clk,pois(clk*lpvRate));
-    const cr=baseCVR*lm*(.85+.15*fat);
+    const cr=baseCVR*S.cvr*lm*(.85+.15*fat);
     const pur=Math.min(lpv,pois(lpv*cr)),atc=pur+pois(lpv*cr*5);
     const eng=pois(imp*.012*(f.obj==="engagement"?2.5:1)*fat);
     const e={purchase:pur,atc,lpv,reach:nr,eng}[evt];
@@ -397,11 +426,14 @@ function sim(f,seed){
     const w=ev.slice(-7).reduce((a,b)=>a+b,0);
     if(status!=="Active"&&track&&w>=50){status="Active";exit=d+1}
     else if(status==="Learning"&&d>=6)status="Learning limited";
+    if(S.after){spendAfter+=spend;purAfter+=pur}
+    if(val){if(fd<=3)cE.push(cpm);if(fd>=10)cL.push(cpm)}
     T.spend+=spend;T.clk+=clk;T.lpv+=lpv;T.atc+=atc;T.pur+=pur;T.rev+=pur*aov;T.eng+=eng;
-    days.push({d:d+1,spend,imp,clk,pur,rev:pur*aov,freq,cpm,ctr:imp?clk/imp:0,cS:T.spend,cR:T.rev});
+    days.push({d:d+1,fd,spend,imp,clk,pur,rev:pur*aov,freq,cpm,ctr:imp?clk/imp:0,cS:T.spend,cR:T.rev});
   }
   const evTot=ev.reduce((a,b)=>a+b,0);
-  return{f,seed,days,T,reach,A,status,exit,under,warn,evt,evTot,aov,margin,be:1/margin,
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+  return{val,cut,gc,spendAfter,purAfter,cpmEarly:avg(cE),cpmLate:avg(cL),P,f,seed,days,T,reach,A,status,exit,under,warn,evt,evTot,aov,margin,be:1/margin,
     freq:T.imp/Math.max(reach,1),ctr:T.imp?T.clk/T.imp:0,cpc:T.clk?T.spend/T.clk:0,cpm:T.imp?T.spend/T.imp*1000:0,
     cvr:T.lpv?T.pur/T.lpv:0,cpa:T.pur?T.spend/T.pur:0,roas:T.spend?T.rev/T.spend:0,profit:T.rev*margin-T.spend,
     firstFreq:days[0]?.ctr||0,lastCtr:days[D-1]?.ctr||0,expCVR:baseCVR*.9,expCTR:baseCTR};
@@ -430,6 +462,16 @@ function coach(s){
   if(f.place==="reels"&&!["video","reel"].includes(f.fmt))add("info","Still image in a video place","Stories and Reels are full-screen video. A still painting gets skipped there. Use a vertical video, or let Advantage+ placements choose.",52);
   if(T.pur>0&&T.pur<8)add("info","Small numbers, big luck",`${T.pur} sale${T.pur==1?"":"s"} is too few to judge. Run the same settings again and see how much the result moves. Decide on trends, not single runs.`,45);
   if(T.pur===0&&T.lpv>50)add("info","Visitors, but no sales yet",`${num(T.lpv)} people saw your page. At your price, expect about one sale per ${num(1/Math.max(s.expCVR,1e-6))} visitors. Run longer, add an offer, or retarget these visitors.`,58);
+  if(s.val){
+    const sell=Math.max(0,Math.min(s.cut,14)-(15-f.days)+1);
+    if(+f.days===7)add("bad","Started too late",`Your campaign began on 8 February. Meta spends the first days learning, and your ${s.cut} February shipping cut-off leaves only ${sell} selling day${sell==1?"":"s"}. Start in mid-January so Meta has learned by the time gift buyers arrive.`,88);
+    else if(+f.days===30)add("good","An early start",`Starting on ${dl(15-30)} gave Meta two weeks to learn before the February rush.`,36);
+    if(s.spendAfter>0&&!s.gc)add("bad","You kept paying after your cut-off",`After ${s.cut} February nobody could get a painting in time, yet you spent ${M(s.spendAfter)} and sold ${s.purAfter}. Pause the ads on the cut-off date, or offer a gift card for late shoppers.`,82);
+    if(s.gc&&s.spendAfter>0)add(s.purAfter?"good":"info","Gift cards for late shoppers",`After the ${s.cut} February cut-off you sold ${s.purAfter} gift card${s.purAfter==1?"":"s"} for ${M(s.spendAfter)} in ads. Without them, those days would have sold almost nothing.`,48);
+    if(f.hook!=="valentine")add("info","Your ad doesn't mention Valentine's","In February many people are hunting for a gift. An ad that says \"Valentine's gift\" and gives a delivery date catches them; a regular ad mostly misses them.",68);
+    if(s.cpmEarly&&s.cpmLate)add("info","Ads got pricier near the 14th",`Impressions cost ${M(s.cpmEarly)} per thousand early on and ${M(s.cpmLate)} in the final days. Flower, chocolate and jewellery shops are all bidding for the same people. Spend your budget early.`,50);
+    if(s.P>400)add("info","Gift budgets are smaller",`Most Valentine's gifts cost far less than ${M(s.P)}. Offer smaller works or prints around ${({DKK:"800–1,500 kr",EUR:"€110–200",USD:"$120–220"})[cur()]} to catch more gift buyers.`,54);
+  }else if(f.hook==="valentine")add("bad","A Valentine's message out of season","Outside February a Valentine's ad looks odd and gets fewer clicks and sales. Switch Season to Valentine's Day, or pick another ad angle.",66);
   if(s.roas>s.be&&T.pur>=3)add("good","This makes money",`ROAS ${num(s.roas,2)} is above your break-even of ${num(s.be,2)}. Scale slowly: raise the budget about 20% every few days so learning isn't reset.`,95);
   return t.sort((a,b)=>b.p-a.p);
 }
@@ -489,16 +531,18 @@ function draw(){
   g+=`<path d="${line("cS")}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="${line("cR")}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;
   const L=dd[n-1];
   g+=`<text x="${last.exit?x(last.exit-1)+6:pl+4}" y="${pt+14}" font-size="13" fill="var(--mut)">Top: ${esc(money(mx))}</text>`;
-  g+=`<text x="${pl}" y="${H-6}" font-size="13" fill="var(--mut)">Day 1</text><text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="13" fill="var(--mut)">Day ${n}</text>`;
+  if(last.val){const ci=last.cut-dd[0].fd;if(ci>=0&&ci<n-1){const cx=(x(ci)+x(ci+1))/2;g+=`<line x1="${cx}" x2="${cx}" y1="${pt}" y2="${H-pb}" stroke="var(--red)" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${cx-6}" y="${H-pb-8}" text-anchor="end" font-size="13" fill="var(--red)">Last order for the 14th</text>`}}
+  const a0=last.val?dl(dd[0].fd):"Day 1",a1=last.val?"14 Feb":"Day "+n;
+  g+=`<text x="${pl}" y="${H-6}" font-size="13" fill="var(--mut)">${a0}</text><text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="13" fill="var(--mut)">${a1}</text>`;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
 chartRO=new ResizeObserver(()=>draw());
 
 const OBN={awareness:"Awareness",traffic:"Traffic",engagement:"Engagement",sales:"Sales"};
-const AUN={broad:"Broad",interests:"Interests",retarget:"Retargeting",lookalike:"Lookalike"};
+const AUN={broad:"Broad",interests:"Interests",retarget:"Retargeting",lookalike:"Lookalike",gift:"Gift buyers"};
 const FMN={single:"Painting photo",room:"On a wall",carousel:"Carousel",video:"Process video",reel:"Reel"};
 const LCN={dk:"Denmark",nordics:"Nordics",eu:"EU",us:"US",world:"Worldwide"};
-function label(f){return `${OBN[f.obj]}${f.obj==="sales"?" ("+({purchase:"purchase",atc:"add to cart",lpv:"page view"})[f.event]+")":""} · ${AUN[f.aud]}, ${LCN[f.loc]} · ${FMN[f.fmt]}${f.offer!=="none"?" · "+(f.offer==="ship"?"free shipping":"10% off"):""}${f.dest!=="product"?" · to "+f.dest:""}`}
+function label(f){return `${f.season==="val"?"Valentine's · ":""}${OBN[f.obj]}${f.obj==="sales"?" ("+({purchase:"purchase",atc:"add to cart",lpv:"page view"})[f.event]+")":""} · ${AUN[f.aud]}, ${LCN[f.loc]} · ${FMN[f.fmt]}${f.offer!=="none"?" · "+({ship:"free shipping",disc:"10% off",wrap:"gift wrap"})[f.offer]:""}${f.season==="val"&&f.giftcard?" · gift cards":""}${f.dest!=="product"?" · to "+f.dest:""}`}
 
 function renderLog(){
   if(!runs.length){$("logt").innerHTML=`<p class="note">No runs yet.</p>`;return}
@@ -542,7 +586,7 @@ document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",
 function showTab(id){document.querySelectorAll(".tabs button").forEach(b=>{const on=b.id===id;b.setAttribute("aria-selected",on);$(b.dataset.p).hidden=!on})}
 document.querySelectorAll("[data-pre]").forEach(b=>b.addEventListener("click",()=>{setF(PRE[b.dataset.pre]);tips();preview()}));
 $("run").addEventListener("click",()=>{runIt();$("results").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
-$("logt").addEventListener("click",e=>{const n=e.target.dataset?.load;if(!n)return;const r=runs.find(x=>x.n==n);if(r){const c=cur();setF({...r.f,cur:r.f.cur});$("cur").dataset.prev=r.f.cur;tips();preview();window.scrollTo({top:0,behavior:"auto"})}});
+$("logt").addEventListener("click",e=>{const n=e.target.dataset?.load;if(!n)return;const r=runs.find(x=>x.n==n);if(r){const c=cur();setF({season:"none",giftcard:false,...r.f});$("cur").dataset.prev=r.f.cur;tips();preview();window.scrollTo({top:0,behavior:"auto"})}});
 $("clear").addEventListener("click",()=>{runs=[];save();renderLog();renderChal()});
 
 function start(d){

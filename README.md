@@ -6,6 +6,8 @@ A practice sandbox for learning Meta (Facebook and Instagram) ads, set up for se
 
 Build a campaign by choosing the objective, audience, placements, ad format, offer and landing page. Run it and see simulated spend, clicks, purchases, ROAS and profit, with a coach that explains the results. An experiment log and challenges help you learn one setting at a time.
 
+A Valentine's Day season runs the campaign up to 14 February, with gift buyers, rising ad costs, a shipping cut-off, gift cards for late shoppers and gift wrapping.
+
 ## Run it
 
 Use the link above, or open `index.html` in a browser. It's a single HTML file with no build step.
