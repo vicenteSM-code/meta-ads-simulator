@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meta ads simulator</title>
-<meta name="claude:search" content="A practice simulator for Meta (Facebook and Instagram) ads, set up for an artist selling paintings online. You build a campaign — objective, audience, placements, ad format, offer and landing page — see a live ad preview, and simulate days of results with spend, clicks, purchases, ROAS and profit. A Valentine's Day season adds gift buyers, rising ad costs and a shipping cut-off. A coach explains what went wrong, a log compares experiments, and challenges teach the learning phase, retargeting and break-even. Like a sandbox version of Ads Manager.">
+<meta name="claude:search" content="A practice simulator for Meta (Facebook and Instagram) ads in Portugal, set up for an artist selling paintings online. You set up a campaign (objective, audience, region, language, ad, offer, retargeting budget) and play the business forward a day, a week or a month at a time, watching cash, sales, learning phase, ad fatigue, stock and seasons such as Dia dos Namorados, Mother's Day and Christmas. A two-year forecast runs many futures to show how much money to set aside before ads pay for themselves, when it is earned back, and which daily budget works best.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@ p{margin:0}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
 .top{background:var(--band);color:#fff}
-.top .lede{max-width:62ch;margin-top:12px;color:#dfe3ff;font-size:17px}
+.top .lede{max-width:64ch;margin-top:12px;color:#dfe3ff;font-size:17px}
 .studio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:24px;margin-top:28px;align-items:start}
 @media(max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
@@ -34,20 +34,19 @@ p{margin:0}
 @media(max-width:560px){.pane{grid-template-columns:minmax(0,1fr)}}
 .fld{display:flex;flex-direction:column;gap:6px}
 .fld.wide{grid-column:1/-1}
-.fld[hidden]{display:none}
 label{font-weight:600;font-size:15px}
 select,input[type=number]{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .chk{flex-direction:row;align-items:center;gap:12px;min-height:44px}
-.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.chk input{width:22px;height:22px;accent-color:var(--blue);flex:none}
 .tip{font-size:14px;color:var(--mut);line-height:1.45}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .presets span{font-size:14px;color:var(--mut);margin-right:4px}
 .presets button,.ghost{min-height:40px;border:1.5px solid var(--line);background:var(--wall);color:var(--ink);border-radius:999px;font:500 14px Inter,sans-serif;padding:0 14px;cursor:pointer}
 .side{display:flex;flex-direction:column;gap:16px}
-.run{min-height:56px;width:100%;border:0;border-radius:14px;background:var(--yel);color:#141518;font:800 19px Archivo,Inter,sans-serif;cursor:pointer}
+.run{min-height:56px;border:0;border-radius:14px;background:var(--yel);color:#141518;font:800 19px Archivo,Inter,sans-serif;cursor:pointer;padding:0 28px}
 .run:hover{filter:brightness(1.05)}
-.sideNote{font-size:14px;color:#dfe3ff;text-align:center}
+.run:disabled{opacity:.6;cursor:progress}
 /* ad preview */
 .phone{background:var(--bg);color:var(--ink);border-radius:22px;padding:14px 0 16px;max-width:380px;width:100%;margin:0 auto;box-shadow:0 18px 40px rgba(0,0,20,.35)}
 .ph{display:flex;gap:10px;align-items:center;padding:0 14px}
@@ -71,8 +70,20 @@ select,input[type=number]{font:16px Inter,sans-serif;min-height:44px;padding:8px
 .reel .ov{position:absolute;left:0;right:0;bottom:0;padding:60px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:14px}
 .reel .ov .cta{display:block;text-align:center;margin-top:10px;background:#fff;color:#141518}
 .mark{font-size:13px;color:#cdd3ff;text-align:center}
+/* clock bar */
+.clock{position:sticky;bottom:0;z-index:5;background:var(--ink);color:var(--bg);padding:10px max(5vw,16px);box-shadow:0 -6px 24px rgba(0,0,20,.18)}
+.clock .in{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.when{margin-right:auto;line-height:1.25;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.when b{display:block;font-size:16px}.when small{display:block;font-size:13px;opacity:.75}
+.when .cash{font:800 22px/1.1 Archivo,Inter,sans-serif}
+.clock button{min-height:44px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bg) 35%,transparent);background:transparent;color:var(--bg);font:600 15px Inter,sans-serif;padding:0 16px;cursor:pointer;white-space:nowrap}
+.clock button.go{background:var(--yel);color:#141518;border-color:var(--yel)}
+.clock button.quiet{border-color:transparent;opacity:.8;min-height:36px;padding:0 8px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:520px){.clock .l{display:none}.clock .go::before{content:"+1 "}}
+@media(max-width:900px){.when{width:100%;justify-content:space-between;gap:10px}.clock .go,#playBtn{flex:1 1 0;padding:0 8px;font-size:14px}}
 /* results */
 .res .in>*+*{margin-top:28px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:6px 14px;border-radius:999px;background:var(--wall)}
 .status i{width:10px;height:10px;border-radius:50%;background:var(--mut)}
 .status.Active i{background:var(--blue)}.status.limited i{background:var(--red)}.status.Learning i{background:var(--yel)}
@@ -80,7 +91,7 @@ select,input[type=number]{font:16px Inter,sans-serif;min-height:44px;padding:8px
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 .big{font:800 clamp(52px,9vw,104px)/1 Archivo,Inter,sans-serif;letter-spacing:-.03em}
 .big.neg{color:var(--red)}.big.pos{color:var(--ok)}
-.bigl{font-size:15px;color:var(--mut);margin-top:6px}
+.bigl{font-size:15px;color:var(--mut);margin-top:6px;max-width:52ch}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .two div{border-top:3px solid var(--ink);padding-top:10px}
 .two b{display:block;font:800 clamp(28px,4vw,40px)/1.05 Archivo,Inter,sans-serif}
@@ -92,43 +103,36 @@ select,input[type=number]{font:16px Inter,sans-serif;min-height:44px;padding:8px
 .coach{display:flex;flex-direction:column;gap:14px}
 .tipc{padding:16px 18px;border-radius:12px;background:var(--wall)}
 .tipc h3{font-size:18px;margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
-.tipc h3 i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--mut);transform:translateY(-1px)}
-.tipc.bad h3 i{background:var(--red)}.tipc.good h3 i{background:var(--blue)}.tipc.info h3 i{background:var(--yel)}
+.tipc h3 i,.ev i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--yel);transform:translateY(-1px)}
+.tipc.bad h3 i,.ev.bad i{background:var(--red)}.tipc.good h3 i,.ev.good i{background:var(--blue)}
 .tipc p{font-size:15px}
+.feed{display:flex;flex-direction:column}
+.ev{display:grid;grid-template-columns:10px 5.2em minmax(0,1fr);gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ev time{color:var(--mut);font-size:14px}
 details{border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;font-weight:600;min-height:32px}
-.fun{display:flex;flex-direction:column;gap:10px}
-.fr{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
-.fr .bar{height:30px;background:var(--wall);border-radius:6px;overflow:hidden}
-.fr .bar span{display:flex;align-items:center;height:100%;background:var(--blue);color:#fff;font-weight:600;padding-left:8px;white-space:nowrap;min-width:fit-content;border-radius:6px}
-.fr em{grid-column:2;font-style:normal;color:var(--mut);font-size:13px;margin-top:-6px}
-#chart{width:100%;height:240px;display:block}
+svg.chart{width:100%;height:260px;display:block}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:8px}
 .legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th:first-child,td:first-child{text-align:left}
 th{font-weight:600;color:var(--mut);font-size:14px}
-td.lab{white-space:normal;min-width:14em}
+td.lab{white-space:normal;min-width:14em;text-align:left}
 tbody tr.cur{background:var(--wall)}
 .neg{color:var(--red)}.pos{color:var(--ok)}
-.log{background:var(--wall)}
-.log .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.chal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.ch{background:var(--bg);border-radius:12px;padding:16px;border:2px solid transparent}
-.ch.next{border-color:var(--blue)}
-.ch.done{opacity:.7}
-.ch h3{font-size:17px;margin-bottom:6px}
-.ch small{display:block;margin-top:8px;font-weight:600;font-size:13px;color:var(--mut)}
-.ch.done small{color:var(--ok)}
+.empty{padding:28px;border-radius:16px;background:var(--wall)}
+.empty p{margin-top:10px;max-width:60ch}
+.fc{background:var(--wall)}
+.fc .in>*+*,#fcOut>*+*{margin-top:24px}
+.fcHead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.fcHead p{max-width:62ch;margin-top:10px;color:var(--mut)}
+.verdict{font-size:clamp(22px,2.6vw,28px)}
 .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 32px;margin-top:20px}
 .gl b{display:block}
 .gl p{font-size:15px;color:var(--mut)}
 .note{font-size:13px;color:var(--mut)}
-.err{padding:18px;border-radius:12px;background:var(--wall);border-left:4px solid var(--red)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.res{transition:opacity .25s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -136,8 +140,8 @@ tbody tr.cur{background:var(--wall)}
 
 <section class="band top">
 <div class="in">
-<h1>Meta ads simulator</h1>
-<p class="lede">Build a Facebook and Instagram campaign for your paintings, run it, and see what happens to your money. Change one thing at a time and compare runs in the log below.</p>
+<h1>Meta ads simulator: Portugal</h1>
+<p class="lede">Set up Facebook and Instagram ads for selling your paintings in Portugal, then play the business forward a day, a week or a month at a time with the bar at the bottom. You can change anything while it runs, just like in Ads Manager. The forecast further down tells you how much money to set aside before the ads pay for themselves.</p>
 
 <div class="studio">
 <form class="panel" id="builder" autocomplete="off">
@@ -145,33 +149,31 @@ tbody tr.cur{background:var(--wall)}
 <button type="button" role="tab" id="t-camp" aria-selected="true" data-p="p-camp">Campaign</button>
 <button type="button" role="tab" id="t-aud" aria-selected="false" data-p="p-aud">Audience</button>
 <button type="button" role="tab" id="t-ad" aria-selected="false" data-p="p-ad">Ad</button>
-<button type="button" role="tab" id="t-shop" aria-selected="false" data-p="p-shop">Your shop</button>
+<button type="button" role="tab" id="t-shop" aria-selected="false" data-p="p-shop">Your business</button>
 </div>
 
 <div class="pane" id="p-camp" role="tabpanel">
-<div class="fld wide"><label for="season">Season</label>
-<select id="season"><option value="none" selected>Any time of year</option><option value="val">Valentine's Day (ends 14 February)</option></select><p class="tip" id="tip-season"></p></div>
-<div class="fld vonly" hidden><label for="cutoff">Last order date for delivery by the 14th</label>
-<select id="cutoff"><option value="8">8 February (standard post)</option><option value="10" selected>10 February (tracked parcel)</option><option value="12">12 February (express courier)</option></select><p class="tip" id="tip-cutoff"></p></div>
-<div class="fld chk vonly" hidden><input type="checkbox" id="giftcard"><label for="giftcard">Sell a digital gift card to late shoppers</label></div>
 <div class="fld wide"><label for="obj">Campaign objective</label>
 <select id="obj"><option value="awareness">Awareness</option><option value="traffic">Traffic</option><option value="engagement">Engagement</option><option value="sales" selected>Sales</option></select><p class="tip" id="tip-obj"></p></div>
 <div class="fld"><label for="event">Conversion event</label>
-<select id="event"><option value="purchase">Purchase</option><option value="atc">Add to cart</option><option value="lpv">Landing page view</option></select><p class="tip" id="tip-event"></p></div>
+<select id="event"><option value="purchase">Purchase</option><option value="atc" selected>Add to cart</option><option value="lpv">Landing page view</option></select><p class="tip" id="tip-event"></p></div>
 <div class="fld chk"><input type="checkbox" id="pixel" checked><label for="pixel">Meta pixel and Conversions API installed on my site</label></div>
-<div class="fld"><label for="budget">Daily budget (<span class="cs">kr</span>)</label>
-<input type="number" id="budget" min="1" step="1" value="150"><p class="tip" id="tip-budget"></p></div>
-<div class="fld"><label for="days">Run for</label>
-<select id="days"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select><p class="tip" id="tip-days">Meta needs about a week to learn. Judge a campaign after 7 days, not 2.</p></div>
+<div class="fld"><label for="budget">Daily budget: new people (€)</label>
+<input type="number" id="budget" min="0" step="1" value="10"><p class="tip" id="tip-budget"></p></div>
+<div class="fld"><label for="rbudget">Daily budget: retargeting (€)</label>
+<input type="number" id="rbudget" min="0" step="1" value="3"><p class="tip" id="tip-rbudget"></p></div>
+<div class="fld"><label for="refresh">Make a new ad</label>
+<select id="refresh"><option value="0">Never: keep the same ad</option><option value="4">Every 4 weeks</option><option value="8" selected>Every 8 weeks</option><option value="12">Every 12 weeks</option></select><p class="tip" id="tip-refresh"></p></div>
+<div class="fld chk"><input type="checkbox" id="pauseOut" checked><label for="pauseOut">Pause the ads when every painting is sold</label></div>
 </div>
 
 <div class="pane" id="p-aud" role="tabpanel" hidden>
-<div class="fld"><label for="loc">Location</label>
-<select id="loc"><option value="dk" selected>Denmark</option><option value="nordics">Nordic countries</option><option value="eu">European Union</option><option value="us">United States</option><option value="world">Worldwide</option></select><p class="tip" id="tip-loc"></p></div>
+<div class="fld"><label for="region">Where in Portugal</label>
+<select id="region"><option value="pt" selected>All of Portugal</option><option value="lxpo">Lisbon and Porto areas</option><option value="lx">Lisbon area only</option></select><p class="tip" id="tip-region"></p></div>
 <div class="fld"><label for="age">Age</label>
 <select id="age"><option value="18">18 – 65+</option><option value="25" selected>25 – 65+</option><option value="35">35 – 65+</option><option value="45">45 – 65+</option></select><p class="tip" id="tip-age"></p></div>
-<div class="fld wide"><label for="aud">Audience</label>
-<select id="aud"><option value="broad" selected>Advantage+ audience (broad)</option><option value="interests">Interests: art, painting, interior design</option><option value="retarget">Retargeting: site visitors, last 30 days</option><option value="lookalike">Lookalike: 1% like my buyers</option><option value="gift">Gift buyers: in a relationship, interested in gifts and home</option></select><p class="tip" id="tip-aud"></p></div>
+<div class="fld wide"><label for="aud">Who sees the ads for new people</label>
+<select id="aud"><option value="broad" selected>Advantage+ audience (broad)</option><option value="interests">Interests: art, painting, interior design</option><option value="lookalike">Lookalike: 1% like my customers</option><option value="gift">Gift buyers: in a relationship, interested in gifts and home</option></select><p class="tip" id="tip-aud"></p></div>
 <div class="fld wide"><label for="place">Placements</label>
 <select id="place"><option value="adv" selected>Advantage+ placements (automatic)</option><option value="feeds">Feeds only</option><option value="reels">Stories and Reels only</option></select><p class="tip" id="tip-place"></p></div>
 </div>
@@ -179,157 +181,347 @@ tbody tr.cur{background:var(--wall)}
 <div class="pane" id="p-ad" role="tabpanel" hidden>
 <div class="fld"><label for="fmt">Format</label>
 <select id="fmt"><option value="single">Single image: the painting</option><option value="room" selected>Single image: painting on a wall</option><option value="carousel">Carousel: several paintings</option><option value="video">Video: painting process</option><option value="reel">Reel: vertical video</option></select><p class="tip" id="tip-fmt"></p></div>
+<div class="fld"><label for="lang">Ad language</label>
+<select id="lang"><option value="pt" selected>Portuguese</option><option value="en">English</option><option value="both">Both (Meta picks per person)</option></select><p class="tip" id="tip-lang"></p></div>
 <div class="fld"><label for="hook">Ad text angle</label>
-<select id="hook"><option value="price">Title, size and price</option><option value="story">The story behind it</option><option value="room" selected>Picture it in your home</option><option value="scarcity">Only one original</option><option value="valentine">Valentine's gift that lasts</option></select><p class="tip" id="tip-hook"></p></div>
+<select id="hook"><option value="price">Title, size and price</option><option value="story">The story behind it</option><option value="room" selected>Picture it in your home</option><option value="scarcity">Only one original</option><option value="gift">A gift that lasts (holidays)</option></select><p class="tip" id="tip-hook"></p></div>
 <div class="fld"><label for="offer">Offer</label>
 <select id="offer"><option value="none" selected>No offer</option><option value="ship">Free shipping</option><option value="disc">10% off</option><option value="wrap">Free gift wrapping and a card</option></select><p class="tip" id="tip-offer"></p></div>
 <div class="fld"><label for="cta">Button</label>
 <select id="cta"><option value="shop" selected>Shop now</option><option value="learn">Learn more</option></select><p class="tip" id="tip-cta"></p></div>
-<div class="fld wide"><label for="dest">Link goes to</label>
+<div class="fld"><label for="dest">Link goes to</label>
 <select id="dest"><option value="product" selected>The painting's product page</option><option value="collection">A collection page</option><option value="home">My homepage</option></select><p class="tip" id="tip-dest"></p></div>
 </div>
 
 <div class="pane" id="p-shop" role="tabpanel" hidden>
-<div class="fld"><label for="price">Average painting price (<span class="cs">kr</span>)</label>
-<input type="number" id="price" min="1" step="50" value="3500"><p class="tip">Higher prices mean fewer buyers per visitor, but more per sale.</p></div>
+<div class="fld"><label for="start">Start on</label>
+<select id="start"><option value="0" selected>1 January 2027</option><option value="1">1 February 2027</option><option value="2">1 March 2027</option><option value="3">1 April 2027</option><option value="4">1 May 2027</option><option value="5">1 June 2027</option><option value="6">1 July 2027</option><option value="7">1 August 2027</option><option value="8">1 September 2027</option><option value="9">1 October 2027</option><option value="10">1 November 2027</option><option value="11">1 December 2027</option></select><p class="tip" id="tip-start"></p></div>
+<div class="fld"><label for="price">Average painting price (€)</label>
+<input type="number" id="price" min="1" step="10" value="450"><p class="tip">Higher prices mean fewer buyers per visitor, but more per sale.</p></div>
 <div class="fld"><label for="margin">You keep after costs (%)</label>
 <input type="number" id="margin" min="5" max="100" step="5" value="70"><p class="tip" id="tip-margin"></p></div>
+<div class="fld"><label for="cap">Paintings you finish per month</label>
+<input type="number" id="cap" min="0" step="1" value="6"><p class="tip" id="tip-cap"></p></div>
+<div class="fld"><label for="stock">Paintings ready to sell on day 1</label>
+<input type="number" id="stock" min="0" step="1" value="10"><p class="tip">Every original you sell is gone. When you run out, sales stop.</p></div>
+<div class="fld"><label for="buyers">Customers you already have</label>
+<input type="number" id="buyers" min="0" step="5" value="10"><p class="tip">Some buy again, and they tell friends. A lookalike audience needs about 100.</p></div>
+<div class="fld"><label for="fixed">Fixed costs per month (€)</label>
+<input type="number" id="fixed" min="0" step="5" value="40"><p class="tip">Website, payment fees, domain, apps. Paid whether you sell or not.</p></div>
+<div class="fld"><label for="organic">Website visitors per month without ads</label>
+<input type="number" id="organic" min="0" step="10" value="100"><p class="tip">From Instagram posts, Google and friends. Grows as more people get to know your work.</p></div>
+<div class="fld"><label for="ship">Shipping in Portugal</label>
+<select id="ship"><option value="std" selected>CTT standard (2–3 working days)</option><option value="express">Express courier (next day)</option></select><p class="tip" id="tip-ship"></p></div>
 <div class="fld"><label for="speed">Site speed on phones</label>
 <select id="speed"><option value="fast" selected>Fast (under 2 s)</option><option value="ok">OK (2–4 s)</option><option value="slow">Slow (over 4 s)</option></select><p class="tip">Many people leave before a slow page loads, so you pay for clicks that never arrive.</p></div>
-<div class="fld"><label for="cur">Currency</label>
-<select id="cur"><option value="DKK" selected>Danish kroner</option><option value="EUR">Euro</option><option value="USD">US dollar</option></select></div>
-<div class="fld"><label for="visitors">Website visitors per month</label>
-<input type="number" id="visitors" min="0" step="100" value="800"><p class="tip">Sets the size of a retargeting audience.</p></div>
-<div class="fld"><label for="buyers">Past buyers you could upload</label>
-<input type="number" id="buyers" min="0" step="10" value="40"><p class="tip">A lookalike works well from about 100 buyers.</p></div>
+<div class="fld chk wide"><input type="checkbox" id="giftcard"><label for="giftcard">Sell digital gift cards (for shoppers who are too late for delivery)</label></div>
 </div>
 
 <div class="presets"><span>Try a setup:</span>
 <button type="button" data-pre="mistake">Beginner mistake</button>
 <button type="button" data-pre="starter">Solid starter</button>
-<button type="button" data-pre="interests">Art lovers</button>
-<button type="button" data-pre="retarget">Retargeting</button>
-<button type="button" data-pre="valentine">Valentine's</button>
+<button type="button" data-pre="bigger">Go bigger</button>
+<button type="button" data-pre="gift">Gift seasons</button>
 </div>
 </form>
 
 <div class="side">
 <div class="phone" id="preview" aria-label="Ad preview"></div>
-<p class="mark">Example ad text and painting. Your settings drive the results, not the wording.</p>
-<button class="run" id="run" type="button">Run campaign</button>
-<p class="sideNote" id="runNote">Each run has its own luck, like real life. Run twice to see the spread.</p>
+<p class="mark" id="pvNote"></p>
 </div>
 </div>
 </div>
 </section>
 
-<section class="band res" id="results">
-<div class="in" id="out"><p>Run a campaign to see results.</p></div>
+<section class="band res" id="results" aria-live="polite">
+<div class="in" id="out"></div>
 </section>
 
-<section class="band log">
+<section class="band fc" id="forecast">
 <div class="in">
-<div class="head"><div><h2>Your experiments</h2><p class="note" style="margin-top:8px">Change one setting, run again, and compare. Tap a row's Load to bring its settings back.</p></div><button class="ghost" id="clear" type="button">Clear log</button></div>
-<div id="logt"></div>
+<div class="fcHead"><div><h2>How much do you need to invest?</h2><p>The forecast plays your current settings forward for two years, 150 times, each with different luck, as if you started fresh. It also tries other daily budgets, including no ads at all, so you can see which one pays.</p></div>
+<button class="run" id="fcBtn" type="button">Forecast 2 years</button></div>
+<div id="fcOut"></div>
+<div id="fcLog"></div>
 </div>
 </section>
 
 <section class="band">
 <div class="in">
-<h2>Challenges</h2>
-<p class="note" style="margin:8px 0 20px">Each one teaches a lesson that costs real money to learn the hard way.</p>
-<div class="chal" id="chal"></div>
+<h2>The words in Ads Manager, and in your books</h2>
+<div class="gl">
+<div><b>CPM</b><p>Cost per 1,000 impressions. In Portugal about €3–5, well below northern Europe. Rises before Christmas and around Black Friday.</p></div>
+<div><b>CTR (link)</b><p>Share of people who saw the ad and clicked the link. Your creative's report card. Around 1% is decent.</p></div>
+<div><b>Conversion rate</b><p>Purchases per visit to your page. For original art it is usually well under 1%.</p></div>
+<div><b>ROAS</b><p>Return on ad spend: sales from ads divided by ad spend. Break-even ROAS is 1 ÷ your margin, so a 70% margin needs 1.43.</p></div>
+<div><b>Frequency</b><p>Average times each person saw your ad in the last 30 days. Above about 3, people tune out: ad fatigue.</p></div>
+<div><b>Learning phase</b><p>Meta's testing period. It needs about 50 of your chosen events in 7 days. Big edits (audience, objective, the ad itself, a budget change over about 30%) start it again.</p></div>
+<div><b>Retargeting pool</b><p>Recent visitors Meta can show ads to again: about 60% of people who visited in the last two months. It only grows if people visit.</p></div>
+<div><b>Brand effect</b><p>People who saw your ads earlier and come back on their own weeks later. Ads Manager doesn't count these sales, but your bank account does.</p></div>
+<div><b>Money to set aside</b><p>The lowest your cash goes before the business pays for itself. That's the real starting investment, not the first month's ad budget.</p></div>
+<div><b>Earned back</b><p>The day your cash climbs back above zero for good: everything you put in has come back.</p></div>
+<div><b>Pixel and Conversions API</b><p>Code on your site that tells Meta who visited and bought. Without it Meta can't find buyers or retarget visitors.</p></div>
+<div><b>Advantage+</b><p>Meta's automation: it picks the audience or placements for you. Gets better as your pixel collects sales.</p></div>
+</div>
+<p class="note" style="margin-top:28px">This is a teaching model built on typical ranges for small art shops in Portugal, not Meta's real auction. Profit here is before income tax and pays nothing for your own time. Use it to learn how the levers interact and to size a first budget, then test with real money and compare.</p>
 </div>
 </section>
 
-<section class="band" style="background:var(--wall)">
+<div class="clock" id="clock">
 <div class="in">
-<h2>The words in Ads Manager</h2>
-<div class="gl">
-<div><b>CPM</b><p>Cost per 1,000 impressions: what you pay just to be seen. Rises with small audiences, competition and in December.</p></div>
-<div><b>CTR (link)</b><p>Share of people who saw the ad and clicked the link. Your creative's report card. Around 1% is decent.</p></div>
-<div><b>CPC</b><p>Cost per link click. Cheap clicks only matter if those people buy.</p></div>
-<div><b>Landing page view</b><p>A click where your page actually loaded. The gap to link clicks shows how much a slow site costs you.</p></div>
-<div><b>Conversion rate</b><p>Purchases per landing page view. For original art it is usually well under 1%.</p></div>
-<div><b>Cost per purchase (CPA)</b><p>Spend divided by purchases. Must stay below what you keep from a sale.</p></div>
-<div><b>ROAS</b><p>Return on ad spend: revenue divided by spend. Break-even ROAS is 1 ÷ your margin, so 70% margin needs 1.43.</p></div>
-<div><b>Frequency</b><p>Average times each person saw your ad. Above about 3, people tune out and clicks fall: ad fatigue.</p></div>
-<div><b>Learning phase</b><p>Meta's testing period. It needs about 50 of your chosen events in 7 days to settle. Fewer means "Learning limited" and less stable results.</p></div>
-<div><b>Pixel and Conversions API</b><p>Code on your site that tells Meta who visited and bought. Without it Meta can't find buyers or retarget visitors.</p></div>
-<div><b>Advantage+</b><p>Meta's automation: it picks the audience or placements for you. Strong when the pixel feeds it good data.</p></div>
-<div><b>Retargeting</b><p>Showing ads to people who already visited. Small, warm, and usually your best return.</p></div>
+<div class="when"><div><b id="ckDate"></b><small id="ckDay"></small></div><div><span class="cash" id="ckCash"></span><small>cash so far</small></div><button type="button" class="quiet" id="resetBtn">Start over</button></div>
+<button type="button" class="go" data-adv="1" aria-label="Next day"><span class="l">Next </span>day</button>
+<button type="button" class="go" data-adv="7" aria-label="Next week"><span class="l">Next </span>week</button>
+<button type="button" class="go" data-adv="30" aria-label="Next month"><span class="l">Next </span>month</button>
+<button type="button" id="playBtn">Play</button>
 </div>
-<p class="note" style="margin-top:28px">This is a teaching model built on typical ranges for small art shops, not Meta's real auction. Real numbers vary by season, country and creative. Use it to learn how the levers interact, then test with a small real budget.</p>
 </div>
-</section>
 
 <script>
 {
 const $=i=>document.getElementById(i);
-const RATE={DKK:7.46,EUR:1,USD:1.08};
+const DAY=864e5,YEAR=2027,MAXD=1826,VER=1;
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MNL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const PTM=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const num=(v,d=0)=>new Intl.NumberFormat("en-GB",{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
+const money=(v,d)=>{d=d??(Math.abs(v)<10&&Math.abs(v)>=.005&&Math.abs(v)%1>.004?2:0);const r=Math.abs(v)<.5*10**-d?0:v;return(r<0?"−\u2060":"")+"€"+num(Math.abs(r),d)};
+const pct=(v,d=2)=>num(v*100,d)+"%";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r2=v=>Math.round(v*100)/100;
+const sum=(a,k)=>a.reduce((s,d)=>s+(k?d[k]:d),0);
+const pctl=(a,p)=>{const s=a.slice().sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.max(0,Math.round(p*(s.length-1))))]};
+const fmtDate=ms=>{const d=new Date(ms);return `${d.getUTCDate()} ${MN[d.getUTCMonth()]}`};
+const fmtDateY=ms=>{const d=new Date(ms);return `${WD[d.getUTCDay()]} ${d.getUTCDate()} ${MN[d.getUTCMonth()]} ${d.getUTCFullYear()}`};
+
 const TIPS={
 obj:{awareness:"Shows your ad to as many people as possible, cheaply. Meta looks for people who will remember it, not buyers.",traffic:"Meta finds people who click links. Clicks are cheap, but clickers are rarely buyers.",engagement:"Meta finds people who like, comment and share. Good for social proof; few of them visit your shop.",sales:"Meta finds people likely to buy, using your pixel's data. The right objective for selling paintings once the pixel works."},
-event:{purchase:"The strongest signal, but Meta wants about 50 purchases a week to finish learning. Hard with paintings.",atc:"Happens about 4× as often as a purchase, so Meta learns faster while still aiming near buyers.",lpv:"Easiest to finish learning. Meta finds people who actually load your page."},
-loc:{dk:"Small market and pricier ads, but buyers trust a local artist and shipping is easy.",nordics:"A bigger pool of similar buyers, and shipping is still simple.",eu:"Cheaper reach, but shipping and returns put some buyers off.",us:"A huge market with expensive ads, and shipping a painting overseas costs a lot.",world:"The cheapest impressions, mostly in countries where few people will buy and ship a painting."},
+event:{purchase:"The strongest signal, but Meta wants about 50 purchases a week to finish learning. Out of reach for most painters.",atc:"Happens about 5× as often as a purchase, so Meta learns faster while still aiming near buyers.",lpv:"Easiest to finish learning. Meta finds people who actually load your page."},
+region:{pt:"About 7 million people on Facebook and Instagram. Lets Meta find buyers anywhere, from Braga to the Algarve.",lxpo:"The two cities where most art is bought. Slightly pricier ads, slightly more buyers per visit.",lx:"The smallest and priciest option, with the most buying power per person."},
 age:{"18":"Everyone. Younger people click but rarely buy original art.","25":"Leaves out students while keeping most buyers.","35":"Fewer people, more buying power.","45":"The smallest group, and the most likely to buy original art."},
-aud:{broad:"You give Meta almost no limits and its algorithm finds buyers. Works best with the Sales objective and a working pixel.",interests:"People interested in art, painting, galleries and interior design. Smaller and pricier, but a closer fit.",retarget:"People who visited your site in the last 30 days. The warmest audience: needs the pixel, and is only as big as your traffic.",lookalike:"People similar to your past buyers. Needs about 100 buyers, or a customer list, to work well.",gift:"People in a relationship who are interested in gifts, jewellery and home decor. Strong around Valentine's Day, ordinary the rest of the year."},
+aud:{broad:"You give Meta almost no limits and its algorithm finds buyers. Works best with the Sales objective and a working pixel.",interests:"People interested in art, painting, galleries and interior design. Smaller and pricier, but a closer fit.",lookalike:"People similar to your customers. Gets stronger as your customer count grows towards 100.",gift:"People in a relationship who are interested in gifts and home decor. Strong before Dia dos Namorados, Mother's Day and Christmas."},
 place:{adv:"Meta puts the ad wherever results are cheapest: Feeds, Stories, Reels and more.",feeds:"Only Facebook and Instagram feeds. Pricier, but the painting is seen large and still.",reels:"Only Stories and Reels: cheap and full-screen. Still images do poorly here; video does well."},
 fmt:{single:"The painting on its own. Clean, but people can't judge its size.",room:"The painting on a wall. Buyers see the size and imagine it at home.",carousel:"Several paintings to swipe. Good for showing a collection.",video:"A short clip of you painting. Stops the scroll and builds trust in the artist.",reel:"A vertical video made for Reels and Stories."},
-hook:{price:"Price up front means fewer clicks, but the people who click can afford it.",story:"The story draws curiosity clicks, not all from buyers.",room:"Helps people picture the painting at home.",scarcity:"Reminds people an original is one of a kind.",valentine:"Speaks to people hunting for a gift. Strong in early February, strange at any other time."},
+lang:{pt:"Most buyers in Portugal respond best to Portuguese.",en:"Reaches expats and English speakers, who buy a bit more art, but most Portuguese scroll past.",both:"Meta shows each person the language their Facebook is set to. Usually the best of both."},
+hook:{price:"Price up front means fewer clicks, but the people who click can afford it.",story:"The story draws curiosity clicks, not all from buyers.",room:"Helps people picture the painting at home.",scarcity:"Reminds people an original is one of a kind.",gift:"Speaks to gift hunters before Dia dos Namorados (14 Feb), Mother's Day (first Sunday of May) and Christmas. Odd at other times, so switch it on and off."},
 offer:{none:"Full price, full margin.",ship:"Removes a common reason to hesitate. Costs you about 4 points of margin.",disc:"More clicks and sales, but every sale brings in 10% less.",wrap:"Makes the painting an easy gift. Costs you about 1.5 points of margin."},
 cta:{shop:"Tells people they are going to a shop. Fewer, more serious clicks.",learn:"Softer, so more clicks, but more of them are just browsing."},
-season:{none:"Normal demand: costs and buyers stay steady through the month.",val:"The campaign ends on 14 February. Gift buyers arrive early in the month, ads get pricier as the day nears, and sales stop once parcels can't arrive in time."},
-cutoff:{"8":"Cheapest shipping, but your selling window closes soonest.","10":"Tracked parcels cost you about 1 point of margin.","12":"A courier costs about 4 points of margin, but gives you 4 more selling days."},
-dest:{product:"Straight to the painting with a buy button. The fewest steps to buy.",collection:"People have to find the painting again. Fine after a carousel.",home:"People land somewhere general and most leave without finding the painting."}
+dest:{product:"Straight to the painting with a buy button. The fewest steps to buy.",collection:"People have to find the painting again. Fine after a carousel.",home:"People land somewhere general and most leave without finding the painting."},
+refresh:{"0":"People see the same ad for months. Clicks slowly fade.","4":"Fresh ads keep clicks up. Each new ad restarts learning for a few days.","8":"A good rhythm for a small shop.","12":"Fewer learning restarts, but the ad gets stale by the end."},
+ship:{std:"Order by 4 days before a holiday to arrive in time.",express:"Order up to 2 days before a holiday. Costs you about 3 points of margin."}
 };
-const AD={price:"“Harbour at Dusk”. Original acrylic on canvas, 80 × 100 cm. {p}.",story:"I painted this over three winter weeks, chasing the last light over the harbour. An original, signed on the back.",room:"Imagine this above your sofa. Original painting, 80 × 100 cm, ready to hang.",scarcity:"One original. When it's sold, it's gone. Signed, 80 × 100 cm, ships in 3 days.",valentine:"Roses wilt in a week. Give them an original painting to love for years. Order by {c} February for delivery before Valentine's Day."};
 const PRE={
-mistake:{season:"none",obj:"traffic",pixel:false,loc:"world",age:"18",aud:"broad",place:"adv",fmt:"single",hook:"story",offer:"none",cta:"learn",dest:"home",speed:"ok"},
-starter:{season:"none",obj:"sales",event:"purchase",pixel:true,loc:"dk",age:"25",aud:"broad",place:"adv",fmt:"room",hook:"room",offer:"none",cta:"shop",dest:"product",speed:"fast"},
-interests:{season:"none",obj:"sales",event:"atc",pixel:true,loc:"nordics",age:"35",aud:"interests",place:"feeds",fmt:"video",hook:"story",offer:"ship",cta:"shop",dest:"product",speed:"fast"},
-retarget:{season:"none",obj:"sales",event:"purchase",pixel:true,loc:"dk",age:"25",aud:"retarget",place:"adv",fmt:"carousel",hook:"scarcity",offer:"ship",cta:"shop",dest:"collection",speed:"fast"},
-valentine:{season:"val",cutoff:"10",giftcard:true,days:"30",obj:"sales",event:"atc",pixel:true,loc:"dk",age:"25",aud:"gift",place:"adv",fmt:"room",hook:"valentine",offer:"wrap",cta:"shop",dest:"product",speed:"fast"}
+mistake:{obj:"traffic",pixel:false,budget:"10",rbudget:"0",refresh:"0",region:"pt",age:"18",aud:"broad",place:"adv",fmt:"single",lang:"en",hook:"story",offer:"none",cta:"learn",dest:"home",speed:"ok"},
+starter:{obj:"sales",event:"atc",pixel:true,budget:"10",rbudget:"3",refresh:"8",pauseOut:true,region:"pt",age:"25",aud:"broad",place:"adv",fmt:"room",lang:"pt",hook:"room",offer:"none",cta:"shop",dest:"product",speed:"fast"},
+bigger:{obj:"sales",event:"atc",pixel:true,budget:"30",rbudget:"6",refresh:"4",pauseOut:true,region:"pt",age:"25",aud:"broad",place:"adv",fmt:"video",lang:"both",hook:"room",offer:"ship",cta:"shop",dest:"product",speed:"fast"},
+gift:{obj:"sales",event:"atc",pixel:true,budget:"12",rbudget:"3",refresh:"8",pauseOut:true,region:"pt",age:"25",aud:"gift",place:"adv",fmt:"room",lang:"pt",hook:"gift",offer:"wrap",cta:"shop",dest:"product",speed:"fast",giftcard:true,ship:"express"}
 };
-const CHAL=[
-{t:"Make a sale",d:"Get at least one purchase from a campaign of 14 days or more.",ok:r=>r.days>=14&&r.pur>=1},
-{t:"Finish learning",d:"End a Sales campaign with the status Active. Hint: look at the conversion event.",ok:r=>r.status==="Active"&&r.obj==="sales"},
-{t:"Spot the cheap-click trap",d:"Run Traffic and Sales at the same daily budget, then compare cost per purchase in the log.",ok:(r,all)=>r.obj==="traffic"&&all.some(b=>b.obj==="sales"&&Math.abs(b.budE-r.budE)<.01)},
-{t:"Beat break-even",d:"Get a ROAS above your break-even over a 30-day campaign.",ok:r=>r.days===30&&r.roas>r.be},
-{t:"Warm audience",d:"Run a retargeting campaign with a ROAS above 3.",ok:r=>r.aud==="retarget"&&r.roas>3},
-{t:"Valentine's rush",d:"Run a Valentine's campaign that beats break-even. Hint: start early and plan for the shipping cut-off.",ok:r=>r.f?.season==="val"&&r.pur>0&&r.roas>r.be}
-];
-
-let runs=[],last=null,gid=0;
 
 /* ---------- form ---------- */
 const fields=()=>[...$("builder").querySelectorAll("input,select")];
 const F=()=>Object.fromEntries(fields().map(e=>[e.id,e.type==="checkbox"?e.checked:e.value]));
 const setF=f=>{for(const e of fields())if(e.id in f){if(e.type==="checkbox")e.checked=!!f[e.id];else e.value=f[e.id]}};
-const cur=()=>$("cur").value;
-const unit=(v,c=cur(),d)=>{d=d??(Math.abs(v)<20?2:0);const n=new Intl.NumberFormat("en-GB",{maximumFractionDigits:d,minimumFractionDigits:d}).format(Math.abs(v));return (v<0?"−":"")+(c==="DKK"?n+" kr":c==="EUR"?"€"+n:"$"+n)};
-const money=(eur,c=cur())=>unit(eur*RATE[c],c);
-const num=(v,d=0)=>new Intl.NumberFormat("en-GB",{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
-const pct=(v,d=2)=>num(v*100,d)+"%";
-function dl(fd){return fd<=0?`${31+fd} Jan`:`${fd} Feb`}
-const marginCut=f=>({ship:.04,wrap:.015}[f.offer]||0)+(f.season==="val"?({"8":0,"10":.01,"12":.04}[f.cutoff]||0):0);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+/* ---------- calendar ---------- */
+const HC={};
+function hols(y){
+  if(HC[y])return HC[y];
+  const may1=new Date(Date.UTC(y,4,1)).getUTCDay(),mom=Date.UTC(y,4,1+(7-may1)%7);
+  const nov30=new Date(Date.UTC(y,10,30)).getUTCDay(),bf=Date.UTC(y,10,30-((nov30-5+7)%7));
+  return HC[y]={list:[{k:"val",ms:Date.UTC(y,1,14),win:21,pk:1.1,cp:.35},{k:"mom",ms:mom,win:18,pk:.8,cp:.2},{k:"xmas",ms:Date.UTC(y,11,24),win:40,pk:1.5,cp:.5}],bf};
+}
+const HN={val:"Dia dos Namorados",mom:"Mother's Day",xmas:"Christmas"};
+const DEMM=[.8,.95,1,1,1,1,.95,.75,1,1.05,1.1,1],CPMM=[.8,.95,1,1,1,1,.95,.9,1,1.05,1.15,1.1];
+function seasonDay(ms,C){
+  const d=new Date(ms),y=d.getUTCFullYear(),m=d.getUTCMonth(),H=hols(y);
+  let cpm=CPMM[m],dem=DEMM[m],ctr,cvr,org,hol=null,after=false,prog=0,du=0;
+  if(m===11&&d.getUTCDate()>24){dem=.7;cpm=.9}
+  const bf=Math.abs(ms-H.bf)<=3*DAY;if(bf)cpm*=1.4;
+  for(const h of H.list){const x=Math.round((h.ms-ms)/DAY);if(x>=0&&x<=h.win){hol=h;du=x;prog=1-x/h.win;after=x<C.shipD;break}}
+  if(hol){
+    cpm*=1+hol.cp*prog;
+    const gd=1+hol.pk*Math.min(1,prog*1.6),ang=Math.min(1.6,(C.giftHook?1:hol.k==="xmas"?.55:.35)+C.giftAud+C.wrap);
+    if(after){cvr=org=dem*(C.gc?.7:.35)}
+    else{cvr=dem*(1+(gd-1)*ang*C.giftFit);org=dem*(1+(gd-1)*.5*C.giftFit)}
+    ctr=C.giftHook?.95+.25*prog:1;
+  }else{cvr=dem*(C.giftHook?.7:1);org=dem;ctr=C.giftHook?.8:1}
+  return{cpm,ctr,cvr,org,hol,after,prog,du,bf,m};
+}
+function nextHol(ms,shipD){
+  const y=new Date(ms).getUTCFullYear();
+  for(const h of [...hols(y).list,...hols(y+1).list])if(h.ms-shipD*DAY>=ms-DAY*.5)return h;
+}
+
+/* ---------- model ---------- */
+function cfg(f){
+  const P=Math.max(1,+f.price||1);
+  const REG={pt:[4,7e6,1],lxpo:[4.4,3.2e6,1.1],lx:[4.7,2e6,1.15]}[f.region]||[4,7e6,1];
+  const AGE={"18":[1,.75],"25":[.85,.9],"35":[.65,1.1],"45":[.48,1.25]}[f.age];
+  const AU={broad:[1,1,1,1],interests:[.12,1.15,1.15,1.1],lookalike:[.01,1.05,1.1,1],gift:[.1,1.1,1.1,1]}[f.aud];
+  const PL={adv:[.85,1],feeds:[1.15,1.08],reels:[.7,.85]}[f.place];
+  const vid=f.fmt==="reel"?(f.place==="reels"?1.35:f.place==="feeds"?.8:1.1):f.fmt==="video"?(f.place==="reels"?1.2:1):(f.place==="reels"?.85:1);
+  const OB={awareness:[.55,.45,.35,.9],traffic:[.9,1.4,.45,.75],engagement:[.75,.6,.5,.85],sales:[1.2,1,1,1]}[f.obj];
+  const FM={single:[.007,.95],room:[.01,1.15],carousel:[.0095,1.05],video:[.0115,1],reel:[.009,.95]}[f.fmt];
+  const HK={price:[.85,1.15],story:[1.15,1],room:[1.1,1.1],scarcity:[1.05,1.12],gift:[1,1]}[f.hook];
+  const CT={shop:[.95,1.1],learn:[1.08,.92]}[f.cta];
+  const OF={none:[1,1,1],ship:[1.06,1.15,1],disc:[1.12,1.3,.9],wrap:[1.03,1.05,1]}[f.offer];
+  const DS={product:1,collection:f.fmt==="carousel"?1:.85,home:.55}[f.dest];
+  const SP={fast:[.9,1],ok:[.75,.88],slow:[.5,.65]}[f.speed];
+  const LG={pt:[1,1],en:[.7,1.1],both:[1.05,1.03]}[f.lang];
+  const priceF=Math.min(3,Math.pow(250/P,.7)),sales=f.obj==="sales",noPix=sales&&!f.pixel;
+  const evt=sales?f.event:f.obj==="traffic"?"lpv":f.obj==="awareness"?"reach":"eng";
+  const cut=({ship:.04,wrap:.015}[f.offer]||0)+(f.ship==="express"?.03:0);
+  const margin=Math.max(.05,(+f.margin||70)/100-cut);
+  const cpm0=REG[0]*PL[0]*OB[0],ctr0=FM[0]*PL[1]*vid*OB[1]*HK[0]*CT[0]*OF[0]*LG[0];
+  const cvr0=.0017*priceF*REG[2]*AGE[1]*OB[2]*FM[1]*HK[1]*CT[1]*OF[1]*DS*SP[1]*LG[1]*(noPix?.5:1);
+  return{P,aov:P*OF[2],margin,be:1/margin,aud:f.aud,A:f.aud==="lookalike"?REG[1]*.012*AGE[0]:REG[1]*AGE[0]*AU[0],
+    cpm:cpm0*AU[1],ctr:ctr0*AU[2],cvr:cvr0*AU[3],cpmR:cpm0*1.8,ctrR:ctr0*1.9,cvrR:cvr0*4.5,
+    warm:.0025*priceF*REG[2]*SP[1]*OF[1]*2.2,lpvRate:SP[0]*OB[3],evt,EB:{purchase:1.3,atc:1.15,lpv:1,reach:1,eng:1}[evt],track:!noPix,
+    eng:f.obj==="engagement"?2.5:1,sales,pixel:!!f.pixel,B:Math.max(0,+f.budget||0),BR:Math.max(0,+f.rbudget||0),
+    refresh:+f.refresh||0,pauseOut:!!f.pauseOut,cap:Math.max(0,+f.cap||0),fixed:Math.max(0,+f.fixed||0),org:Math.max(0,+f.organic||0),
+    shipD:f.ship==="express"?2:4,gc:!!f.giftcard,giftHook:f.hook==="gift",giftAud:f.aud==="gift"?.3:0,wrap:f.offer==="wrap"?.2:0,
+    giftFit:Math.max(.45,Math.min(1.5,Math.pow(300/P,.6)))};
+}
+function rnd(g){let s=g.rs=(g.rs+0x6D2B79F5)|0,t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function gs(g){let u=0,v=0;while(!u)u=rnd(g);while(!v)v=rnd(g);return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function pois(g,l){if(!(l>0))return 0;if(l>40)return Math.max(0,Math.round(l+Math.sqrt(l)*gs(g)));const L=Math.exp(-l);let k=0,p=1;do{k++;p*=rnd(g)}while(p>L);return k-1}
+const mkSet=()=>({st:"Learning",ev:[],imp30:0,age:0,under:0,flip:null});
+const SIG=["obj","event","pixel","aud","region","age","place","fmt","hook","lang","offer","cta","dest","budget","rbudget"];
+const sig=f=>Object.fromEntries(SIG.map(k=>[k,k.includes("budget")?+f[k]||0:f[k]]));
+function newGame(f,seed){
+  const C=cfg(f);
+  return{v:VER,seed,rs:seed|0,t:0,y:YEAR,m:+f.start||0,stock:Math.max(0,+f.stock||0),buyers:Math.max(0,+f.buyers||0),pool:C.org*2,brand:0,pixPur:0,
+    cash:0,low:0,lowT:-1,lastNeg:-1,n2:0,lostT:0,wk:[],ad:{age:0,q:1,n:1,c:[],ctr0:0,warned:false},P:mkSet(),R:mkSet(),last:sig(f),days:[],log:[],fl:{}};
+}
+const msOf=(g,t=g.t)=>Date.UTC(g.y,g.m,1)+t*DAY;
+function say(g,k,h,t=g.t){g.log.push({t,k,h});if(g.log.length>400)g.log.shift()}
+function newAd(g,why,quiet){
+  const q=Math.max(.6,Math.min(1.6,Math.exp(.25*gs(g))));
+  g.ad={age:0,q,n:g.ad.n+1,c:[],ctr0:0,warned:false};
+  g.P.st=g.R.st="Learning";g.P.age=g.R.age=0;g.P.ev=[];g.R.ev=[];
+  if(!quiet)say(g,"info",`New ad #${g.ad.n} goes live (${why}). Learning starts again for a few days.`);
+}
+function reset(g,k,why){const s=g[k];s.st="Learning";s.age=0;s.ev=[];say(g,"info",`Learning restarted for ${k==="P"?"new people":"retargeting"}: ${why}.`)}
+function applyChanges(g,f){
+  const o=g.last||{},n=sig(f),ch=k=>o[k]!==n[k];
+  if(["fmt","hook","lang","offer","cta","dest"].some(ch))newAd(g,"you edited the ad",false);
+  else if(["obj","event","pixel"].some(ch)){reset(g,"P","you changed the objective or tracking");if(n.rbudget>0)reset(g,"R","you changed the objective or tracking")}
+  else if(["aud","region","age","place"].some(ch))reset(g,"P","you changed who sees the ad");
+  const big=(a,b)=>a===0?b>0:Math.abs(b-a)/a>.3;
+  if(n.budget>0&&big(o.budget??n.budget,n.budget)&&g.P.st!=="Learning")reset(g,"P",`budget changed from ${money(o.budget)} to ${money(n.budget)} a day`);
+  if(n.rbudget>0&&big(o.rbudget??n.rbudget,n.rbudget)&&g.R.st!=="Learning")reset(g,"R",`budget changed from ${money(o.rbudget)} to ${money(n.rbudget)} a day`);
+  g.last=n;
+}
+function adset(g,s,B,A,cpmB,ctrB,cvrB,S,C,wear){
+  s.imp30*=29/30;s.flip=null;
+  const o={spend:0,imp:0,clk:0,lpv:0,pur:0,eng:0,nr:0,freq:0,cpm:0};
+  if(!(B>0)||A<1){s.under=0;return o}
+  s.age++;
+  const r30=A*(1-Math.exp(-s.imp30/A)),sat=r30/A,freq=r30>1?s.imp30/r30:1,act=s.st==="Active";
+  const cpm=cpmB*S.cpm*Math.exp(gs(g)*(act?.08:.2))*(1+1.5*sat*sat);
+  const want=B/cpm*1000,cap=A*.6,imp=Math.min(want,cap);
+  s.under=want>cap*1.05?s.under+1:0;
+  const spend=imp*cpm/1000;s.imp30+=imp;
+  const fat=Math.max(.3,Math.exp(-.16*Math.max(0,freq-2.5))),lm=act?C.EB:.9;
+  const clk=pois(g,imp*ctrB*S.ctr*fat*wear*Math.exp(gs(g)*.1)),lpv=Math.min(clk,pois(g,clk*C.lpvRate));
+  const cr=cvrB*S.cvr*lm*(.85+.15*fat),pur=Math.min(lpv,pois(g,lpv*cr)),atc=pur+pois(g,lpv*cr*5);
+  const eng=pois(g,imp*.012*C.eng*fat),nr=imp*(1-sat)*.75;
+  const e={purchase:pur,atc,lpv,reach:nr,eng}[C.evt];
+  s.ev.push(C.track?e:0);if(s.ev.length>7)s.ev.shift();
+  const w=sum(s.ev);
+  if(s.st!=="Active"&&C.track&&w>=50){s.st="Active";s.flip="Active"}
+  else if(s.st==="Learning"&&s.age>=7){s.st="Learning limited";s.flip="limited"}
+  return{spend,imp,clk,lpv,pur,eng,nr,freq,cpm};
+}
+function step(g,C,quiet,S){
+  const ms=msOf(g);S=S||seasonDay(ms,C);
+  g.stock+=C.cap/30.44;
+  if(C.refresh&&g.ad.age>=C.refresh*7)newAd(g,"your schedule",quiet);
+  g.ad.age++;
+  const wear=Math.max(.55,Math.exp(-g.ad.age/200))*g.ad.q;
+  const have=Math.floor(g.stock+1e-9),paused=C.pauseOut&&have<1;
+  const lq=C.aud==="lookalike"?.85+.75*Math.min(1,g.buyers/100):1;
+  const pq=C.sales&&C.pixel?1+.25*Math.min(1,g.pixPur/50):1;
+  const AR=C.pixel?g.pool*.6:0;
+  const p=adset(g,g.P,paused?0:C.B,C.A,C.cpm,C.ctr,C.cvr*lq*pq,S,C,wear);
+  const r=adset(g,g.R,paused?0:C.BR,AR,C.cpmR,C.ctrR,C.cvrR*pq,S,C,wear);
+  const ovis=pois(g,C.org/30.44+g.brand*.001);
+  const want=[r.pur,p.pur,Math.min(ovis,pois(g,ovis*C.warm*S.org)),pois(g,g.buyers*.15/365*S.org)];
+  let left=have;const sold=want.map(w=>{const x=Math.min(w,left);left-=x;return x});
+  const tot=sum(sold),lost=sum(want)-tot;
+  g.stock-=tot;g.buyers+=tot;if(C.pixel)g.pixPur+=tot;g.lostT+=lost;
+  const rev=tot*C.aov,sp=p.spend+r.spend,net=rev*C.margin-sp-C.fixed/30.44;
+  g.cash+=net;
+  if(g.cash<g.low){g.low=g.cash;g.lowT=g.t}
+  if(g.cash<0)g.lastNeg=g.t;
+  if(g.t>=365&&g.t<730)g.n2+=net;
+  g.pool=g.pool*(1-1/60)+p.lpv+ovis;
+  g.brand=g.brand*(1-1/365)+p.nr*.004+p.eng*.02+tot*8;
+  const ctr=p.imp>200?p.clk/p.imp:null;
+  if(ctr!==null){g.ad.c.push(ctr);if(g.ad.c.length===7)g.ad.ctr0=sum(g.ad.c)/7;if(g.ad.c.length>40)g.ad.c.splice(7,1)}
+  if(quiet){if(g.t%7===6)g.wk.push(g.cash)}
+  else{
+    g.days.push({sp:r2(p.spend),spR:r2(r.spend),imp:Math.round(p.imp),impR:Math.round(r.imp),clk:p.clk+r.clk,lpv:p.lpv+r.lpv,pP:sold[1],pR:sold[0],pO:sold[2]+sold[3],lost,rev:r2(rev),net:r2(net),cash:r2(g.cash),fq:r2(p.freq),fqR:r2(r.freq),cpm:r2(p.cpm),stock:Math.floor(g.stock+1e-9),pool:Math.round(AR),ovis,ad:g.ad.n});
+    events(g,C,S,p,r,sold,lost,have,paused,AR,ms);
+  }
+  g.t++;
+}
+function events(g,C,S,p,r,sold,lost,have,paused,AR,ms){
+  const fl=g.fl,tot=sum(sold);
+  if(tot&&!fl.first){fl.first=1;say(g,"good",`First painting sold${sold[1]+sold[0]?" through an ad":""}!`)}
+  for(const n of [25,50,100,250])if(g.buyers>=n&&!fl["b"+n]){fl["b"+n]=1;say(g,"good",`${n} customers.${n===100?" Your lookalike audience is now at full strength.":""}`)}
+  if(g.P.flip==="Active")say(g,"good","Learning finished for new people. Costs settle and results improve.");
+  if(g.P.flip==="limited")say(g,"bad",`New people: Learning limited. Meta saw too few ${({purchase:"purchases",atc:"add-to-carts",lpv:"page views",reach:"results",eng:"results"})[C.evt]} in the first week.`);
+  if(g.R.flip==="Active")say(g,"good","Learning finished for retargeting.");
+  if(have<1&&!fl.out){fl.out=1;say(g,"bad",`Sold out: no paintings left until you finish the next one.${paused?" Ads paused.":" Ads keep spending anyway."}`)}
+  if(have>=2)fl.out=0;
+  if(C.BR>0&&AR<1&&!fl.noR){fl.noR=1;say(g,"bad","Retargeting can't run: Meta can't see your visitors without the pixel.")}
+  if(g.R.under===5)say(g,"info",`Retargeting can't spend its ${money(C.BR)} a day: only about ${num(AR)} people in the pool.`);
+  if(g.P.under===5)say(g,"info","Your audience is too small to spend the new-people budget.");
+  const a=g.ad;
+  if(a.ctr0&&!a.warned&&a.c.length>=28){const l=sum(a.c.slice(-14))/14;if(l<a.ctr0*.75){a.warned=true;say(g,"bad",`Ad fatigue: clicks on ad #${a.n} are down ${pct(1-l/a.ctr0,0)} since its first week. Time for a new ad.`)}}
+  if(S.hol&&S.du===S.hol.win)say(g,"info",`${HN[S.hol.k]} season starts: gift buyers are looking, and ads get pricier as the day nears.`);
+  if(S.hol&&S.du===C.shipD-1)say(g,"bad",`Too late to deliver for ${HN[S.hol.k]}. ${C.gc?"Gift cards keep selling.":"Sales drop until the day has passed."}`);
+  if(S.bf&&Math.abs(ms-hols(new Date(ms).getUTCFullYear()).bf)===3*DAY&&ms<hols(new Date(ms).getUTCFullYear()).bf)say(g,"info","Black Friday week: big shops flood the auction and ads cost more.");
+  if(g.cash>=0&&g.low<0&&!fl.back){fl.back=1;say(g,"good",`Earned back! Your cash is above zero again. The most you had in was ${money(-g.low)}.`)}
+  if(g.cash<0)fl.back=0;
+  if(new Date(ms+DAY).getUTCDate()===1){
+    const m=new Date(ms).getUTCMonth(),md=g.days.slice(-new Date(ms).getUTCDate()),net=sum(md,"net");
+    say(g,net>=0?"good":"bad",`${MNL[m]}: ${net>=0?"profit":"loss"} ${money(Math.abs(net))}, ${sum(md,"pP")+sum(md,"pR")+sum(md,"pO")} sold. Cash ${money(g.cash)}.`);
+  }
+}
+
+/* ---------- game state ---------- */
+let g=null,playT=null,resetArm=null;
+function curMs(){return g?msOf(g):Date.UTC(YEAR,+$("start").value,1)}
+function advance(n){
+  const f=F(),C=cfg(f);
+  applyChanges(g,f);
+  for(let i=0;i<n&&g.t<MAXD;i++)step(g,C,false);
+  if(g.t>=MAXD)stopPlay();
+  save();renderAll();
+}
+function stopPlay(){if(playT){clearInterval(playT);playT=null}$("playBtn").textContent="Play"}
+function save(){try{localStorage.setItem("metasim.pt.game",JSON.stringify(g));localStorage.setItem("metasim.pt.f",JSON.stringify(F()))}catch(e){}}
+function startOver(){stopPlay();g=newGame(F(),(Math.random()*1e9)|0);save();renderAll()}
+
+/* ---------- tips ---------- */
 function tips(){
-  const f=F();
+  const f=F(),C=cfg(f);
   for(const k in TIPS){const t=$("tip-"+k);if(t)t.textContent=TIPS[k][f[k]]||""}
   $("event").disabled=f.obj!=="sales";
   if(f.obj!=="sales")$("tip-event").textContent="Only used by the Sales objective.";
-  const m=Math.max(5,+f.margin||70)/100,be=1/Math.max(.05,m-marginCut(f));
-  $("tip-margin").textContent=`Covers materials, framing, packaging and shipping. Your break-even ROAS: ${num(be,2)}.`;
-  const bE=(+f.budget||0)/RATE[f.cur];
-  $("tip-budget").textContent=bE<5?"Very low: Meta will barely get going.":bE<15?"Enough to learn, slowly.":bE<50?"A sensible test budget.":"Plenty to test with.";
-  const val=f.season==="val";
-  document.querySelectorAll(".vonly").forEach(e=>e.hidden=!val);
-  $("tip-days").textContent=val?`Runs ${dl(15-(+f.days))} – 14 Feb. Meta needs about a week to learn, so start early.`:"Meta needs about a week to learn. Judge a campaign after 7 days, not 2.";
-  document.querySelectorAll(".cs").forEach(s=>s.textContent={DKK:"kr",EUR:"€",USD:"$"}[f.cur]);
+  $("tip-margin").textContent=`Covers materials, framing, packaging and shipping. Your break-even ROAS: ${num(C.be,2)}.`;
+  const b=C.B;
+  $("tip-budget").textContent=b===0?"Off: no ads to new people.":`About ${money(b*30.4)} a month. ${b<5?"Very low: Meta will barely learn.":b<15?"A sensible start for one painter.":b<40?"Enough to learn quickly.":"A lot of money for one painter's stock."}`;
+  $("tip-rbudget").textContent=C.BR===0?"Off. Retargeting shows ads again to people who visited your site.":!f.pixel?"Needs the pixel: without it there is no one to retarget.":`About ${money(C.BR*30.4)} a month. Keep it small: the pool of recent visitors is small.`;
+  $("tip-cap").textContent=`At ${money(C.P)} each, that caps sales at about ${money(C.cap*C.P)} a month, whatever you spend on ads.`;
+  $("tip-start").textContent=g&&g.t>0?"Takes effect when you press Start over.":"The date your first day begins.";
 }
 
-/* ---------- painting ---------- */
+/* ---------- painting + preview ---------- */
+let gid=0;
 const PAL=[["#f6a35b","#e0584a","#30428f","#14205a","#ffd27a"],["#a9d6ec","#f3dcb4","#3d82a8","#1b4a6b","#fff3d6"],["#8a8fa6","#d2a57c","#3b4a5e","#1f2833","#f1c48d"],["#f6b3ae","#e2627c","#7a2f5b","#3f1838","#ffe1c4"]];
 function art(v=0,attr=""){
   const c=PAL[v%PAL.length],id="g"+(++gid);
@@ -338,270 +530,269 @@ function art(v=0,attr=""){
 function room(v=0){
   return `<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Painting hanging above a sofa"><rect width="100" height="125" fill="#e6e1d8"/><rect y="98" width="100" height="27" fill="#b99b7a"/><rect y="96" width="100" height="3" fill="#f4f1ea"/><rect x="31" y="15" width="38" height="47" fill="#2a2622"/>${art(v,'x="33" y="17" width="34" height="43"')}<path d="M24 64l26 2 26-2" stroke="#000" stroke-opacity=".08" stroke-width="2" fill="none"/><rect x="14" y="72" width="72" height="22" rx="6" fill="#3e5a6e"/><rect x="18" y="66" width="64" height="14" rx="5" fill="#4b6a80"/><rect x="10" y="74" width="10" height="20" rx="4" fill="#35505f"/><rect x="80" y="74" width="10" height="20" rx="4" fill="#35505f"/><rect x="22" y="92" width="3" height="7" fill="#2a2622"/><rect x="75" y="92" width="3" height="7" fill="#2a2622"/><rect x="26" y="70" width="12" height="9" rx="3" fill="#f6b800"/><path d="M90 98c-1-10-6-16-3-26m3 26c2-9 8-14 5-24m-5 24c-4-7-9-9-10-17" stroke="#3f7d4f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M84 98h12l-2 8h-8z" fill="#d06a3c"/></svg>`;
 }
+const TXT={
+en:{price:"“Harbour at Dusk”. Original acrylic on canvas, 80 × 100 cm. {p}.",story:"I painted this over three winter weeks, chasing the last light over the harbour. An original, signed on the back.",room:"Imagine this above your sofa. Original painting, 80 × 100 cm, ready to hang.",scarcity:"One original. When it's sold, it's gone. Signed, 80 × 100 cm, ships in 3 days.",
+ gift:{val:"Roses wilt in a week. Give them an original painting to love for years. Order by {c} for delivery before Valentine's Day.",mom:"Flowers fade. Give your mum an original painting she'll keep for years. Order by {c} for delivery before Mother's Day.",xmas:"This Christmas, give something that lasts. An original painting, gift-wrapped and ready to give. Order by {c}."},
+ ship:" Free shipping in Portugal this month.",disc:" 10% off your first painting.",wrap:" Free gift wrapping and a handwritten card.",gc:" Running late? Send a gift card instantly.",
+ head:"Harbour at Dusk · original painting",gh:"A gift that lasts",spon:"Sponsored",cta:{shop:"Shop now",learn:"Learn more"},t:["Harbour at Dusk","Morning Tide","Before the Storm"],date:(d,m)=>`${d} ${MNL[m]}`,p:v=>money(v)},
+pt:{price:"“Cais ao Anoitecer”. Acrílico original sobre tela, 80 × 100 cm. {p}.",story:"Pintei este quadro ao longo de três semanas de inverno, à procura da última luz sobre o cais. Original, assinado no verso.",room:"Imagine este quadro por cima do seu sofá. Pintura original, 80 × 100 cm, pronta a pendurar.",scarcity:"Um único original. Depois de vendido, não há outro. Assinado, 80 × 100 cm, enviado em 3 dias.",
+ gift:{val:"As rosas murcham numa semana. Ofereça uma pintura original para amar durante anos. Encomende até {c} para receber antes do Dia dos Namorados.",mom:"As flores murcham. Ofereça à sua mãe uma pintura original para guardar durante anos. Encomende até {c} para chegar antes do Dia da Mãe.",xmas:"Este Natal, ofereça algo que dura. Uma pintura original, embrulhada e pronta a oferecer. Encomende até {c}."},
+ ship:" Portes grátis para Portugal este mês.",disc:" 10% de desconto na sua primeira pintura.",wrap:" Embrulho de oferta e cartão escrito à mão, grátis.",gc:" Já é tarde? Envie um cartão-oferta no momento.",
+ head:"Cais ao Anoitecer · pintura original",gh:"Um presente que dura",spon:"Patrocinado",cta:{shop:"Comprar agora",learn:"Saber mais"},t:["Cais ao Anoitecer","Maré da Manhã","Antes da Tempestade"],date:(d,m)=>`${d} de ${PTM[m]}`,p:v=>num(v)+" €"}
+};
 function preview(){
-  const f=F(),p=money((+f.price||0)/RATE[f.cur]);
-  let text=AD[f.hook].replace("{p}",p).replace("{c}",f.season==="val"?f.cutoff:"10");
-  const vv=f.hook==="valentine"?3:0;
-  if(f.offer==="ship")text+=" Free shipping this month.";
-  if(f.offer==="disc")text+=" 10% off your first painting.";
-  if(f.offer==="wrap")text+=" Free gift wrapping and a handwritten card.";
-  if(f.season==="val"&&f.giftcard)text+=" Running late? Send a gift card instantly.";
-  const cta=f.cta==="shop"?"Shop now":"Learn more";
-  const head=`<div class="ph"><span class="av"></span><div><b>Your Studio</b><small>Sponsored</small></div></div>`;
-  const foot=(h=f.hook==="valentine"?"A Valentine's gift that lasts":"Harbour at Dusk · original painting")=>`<div class="pf"><div><small>yourstudio.com</small><b>${esc(h)}</b></div><span class="cta">${cta}</span></div>`;
-  let h;
-  if(f.fmt==="reel"){
-    h=`<div style="padding:0 14px"><div class="reel">${art(vv)}<div class="ov"><b>Your Studio</b> · Sponsored<br>${esc(text)}<span class="cta">${cta}</span></div></div></div>`;
-  }else if(f.fmt==="carousel"){
-    const t=["Harbour at Dusk","Morning Tide","Before the Storm"];
-    h=head+`<p class="pt">${esc(text)}</p><div class="car">${t.map((n,i)=>`<div><div class="media sq">${art(i?i:vv)}</div>${foot(n)}</div>`).join("")}</div>`;
-  }else{
-    const m=f.fmt==="room"?room(vv):art(vv);
-    const v=f.fmt==="video"?`<span class="play"><i></i></span><span class="dur">0:14</span>`:"";
-    h=head+`<p class="pt">${esc(text)}</p><div class="media">${m}${v}</div>`+foot();
-  }
-  $("preview").innerHTML=h;
-}
-
-/* ---------- model ---------- */
-function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function sim(f,seed){
-  const R=rng(seed),gauss=()=>{let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
-  const pois=l=>{if(l<=0)return 0;if(l>40)return Math.max(0,Math.round(l+Math.sqrt(l)*gauss()));const L=Math.exp(-l);let k=0,p=1;do{k++;p*=R()}while(p>L);return k-1};
-  const r=RATE[f.cur],B=Math.max(0,+f.budget||0)/r,P=Math.max(1,+f.price||1)/r,D=+f.days,warn=[];
-  const LOC={dk:[9,4.2e6,1],nordics:[8,1.8e7,.9],eu:[6.5,3e8,.7],us:[13,2.3e8,.45],world:[3.5,2.5e9,.2]}[f.loc];
-  const AGE={"18":[1,.75],"25":[.85,.9],"35":[.65,1.1],"45":[.48,1.25]}[f.age];
-  let AU={broad:[1,1,1,1],interests:[.1,1.15,1.15,1.1],retarget:[0,1.8,1.9,4.5],lookalike:[.01,1.05,1.1,1],gift:[.08,1.1,1.1,1]}[f.aud].slice();
-  let A=LOC[1]*AGE[0]*AU[0];
-  if(f.aud==="retarget")A=f.pixel?(+f.visitors||0)*.6:0;
-  if(f.aud==="lookalike"){const q=Math.min(1,(+f.buyers||0)/100);AU[3]=1+.6*q;}
-  if(!(A>=1))return{error:f.aud==="retarget"?"No one to retarget. Retargeting needs the Meta pixel on your site (Campaign tab) and some monthly visitors (Your shop tab).":"Your audience is empty."};
-  if(f.aud==="retarget"&&A<1000)warn.push("small");
-  const PL={adv:[.85,1],feeds:[1.15,1.08],reels:[.7,.85]}[f.place];
-  const vid=f.fmt==="reel"?(f.place==="reels"?1.35:f.place==="feeds"?.8:1.1):f.fmt==="video"?(f.place==="reels"?1.2:1):(f.place==="reels"?.85:1);
-  const OB={awareness:[.55,.45,.35,.9],traffic:[.9,1.4,.45,.75],engagement:[.75,.6,.5,.85],sales:[1.2,1,1,1]}[f.obj];
-  const FM={single:[.007,.95],room:[.01,1.15],carousel:[.0095,1.05],video:[.0115,1],reel:[.009,.95]}[f.fmt];
-  const HK={price:[.85,1.15],story:[1.15,1],room:[1.1,1.1],scarcity:[1.05,1.12],valentine:[1,1]}[f.hook];
-  const CT={shop:[.95,1.1],learn:[1.08,.92]}[f.cta];
-  const OF={none:[1,1,1,0],ship:[1.06,1.15,1,.04],disc:[1.12,1.3,.9,0],wrap:[1.03,1.05,1,.015]}[f.offer];
-  const DS={product:1,collection:f.fmt==="carousel"?1:.85,home:.55}[f.dest];
-  const SP={fast:[.9,1],ok:[.75,.88],slow:[.5,.65]}[f.speed];
-  const priceF=Math.min(3,Math.pow(250/P,.7));
-  const salesNoPixel=f.obj==="sales"&&!f.pixel;
-  const baseCPM=LOC[0]*AU[1]*PL[0]*OB[0];
-  const baseCTR=FM[0]*AU[2]*PL[1]*vid*OB[1]*HK[0]*CT[0]*OF[0];
-  const baseCVR=.005*priceF*AU[3]*LOC[2]*AGE[1]*OB[2]*FM[1]*HK[1]*CT[1]*OF[1]*DS*SP[1]*(salesNoPixel?.5:1);
-  const lpvRate=SP[0]*OB[3],aov=P*OF[2],margin=Math.max(.05,(+f.margin||70)/100-marginCut(f));
-  const val=f.season==="val",cut=+f.cutoff||10,gc=val&&!!f.giftcard,vh=f.hook==="valentine";
-  const gAng=Math.min(1.6,(vh?1:.35)+(f.aud==="gift"?.3:0)+(f.offer==="wrap"?.2:0)),giftFit=Math.max(.45,Math.min(1.5,Math.pow(300/P,.6)));
-  const seas=fd=>{
-    if(!val)return{cpm:1,ctr:vh?.8:1,cvr:vh?.7:1,after:false};
-    const cpm=fd<=0?1:1.1+.03*fd;
-    if(fd>cut)return{cpm,ctr:vh?.95:1,cvr:gc?.7:.2,after:true};
-    const dem=fd<=-7?1:fd<=0?1.15:1+1.1*Math.min(1,(fd+2)/8);
-    return{cpm,ctr:vh?(fd<=-7?.9:fd<=0?1.05:1.2):1,cvr:1+(dem-1)*gAng*giftFit,after:false};
-  };
-  let spendAfter=0,purAfter=0,cE=[],cL=[];
-  const evt=f.obj==="sales"?f.event:f.obj==="traffic"?"lpv":f.obj==="awareness"?"reach":"eng";
-  const EB={purchase:1.3,atc:1.15,lpv:1,reach:1,eng:1}[evt];
-  const track=!salesNoPixel;
-  let reach=0,status="Learning",exit=null,under=0,ev=[],days=[];
-  const T={spend:0,imp:0,clk:0,lpv:0,atc:0,pur:0,rev:0,eng:0};
-  for(let d=0;d<D;d++){
-    const sat=reach/A,fd=d-D+15,S=seas(fd);
-    const cpm=S.cpm*baseCPM*Math.exp(gauss()*(status==="Active"?.08:.2))*(1+1.5*sat*sat);
-    const want=B/cpm*1000,cap=A*1.4,imp=Math.min(want,cap);
-    if(want>cap*1.05)under++;
-    const spend=imp*cpm/1000,nr=imp*(1-sat)*.75;
-    reach=Math.min(A,reach+nr);T.imp+=imp;
-    const freq=T.imp/Math.max(reach,1),fat=Math.max(.3,Math.exp(-.16*Math.max(0,freq-2.5)));
-    const lm=status==="Active"?EB:.9;
-    const clk=pois(imp*baseCTR*S.ctr*fat*Math.exp(gauss()*.1));
-    const lpv=Math.min(clk,pois(clk*lpvRate));
-    const cr=baseCVR*S.cvr*lm*(.85+.15*fat);
-    const pur=Math.min(lpv,pois(lpv*cr)),atc=pur+pois(lpv*cr*5);
-    const eng=pois(imp*.012*(f.obj==="engagement"?2.5:1)*fat);
-    const e={purchase:pur,atc,lpv,reach:nr,eng}[evt];
-    ev.push(track?e:0);
-    const w=ev.slice(-7).reduce((a,b)=>a+b,0);
-    if(status!=="Active"&&track&&w>=50){status="Active";exit=d+1}
-    else if(status==="Learning"&&d>=6)status="Learning limited";
-    if(S.after){spendAfter+=spend;purAfter+=pur}
-    if(val){if(fd<=3)cE.push(cpm);if(fd>=10)cL.push(cpm)}
-    T.spend+=spend;T.clk+=clk;T.lpv+=lpv;T.atc+=atc;T.pur+=pur;T.rev+=pur*aov;T.eng+=eng;
-    days.push({d:d+1,fd,spend,imp,clk,pur,rev:pur*aov,freq,cpm,ctr:imp?clk/imp:0,cS:T.spend,cR:T.rev});
-  }
-  const evTot=ev.reduce((a,b)=>a+b,0);
-  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
-  return{val,cut,gc,spendAfter,purAfter,cpmEarly:avg(cE),cpmLate:avg(cL),P,f,seed,days,T,reach,A,status,exit,under,warn,evt,evTot,aov,margin,be:1/margin,
-    freq:T.imp/Math.max(reach,1),ctr:T.imp?T.clk/T.imp:0,cpc:T.clk?T.spend/T.clk:0,cpm:T.imp?T.spend/T.imp*1000:0,
-    cvr:T.lpv?T.pur/T.lpv:0,cpa:T.pur?T.spend/T.pur:0,roas:T.spend?T.rev/T.spend:0,profit:T.rev*margin-T.spend,
-    firstFreq:days[0]?.ctr||0,lastCtr:days[D-1]?.ctr||0,expCVR:baseCVR*.9,expCTR:baseCTR};
+  const f=F(),T=TXT[f.lang==="en"?"en":"pt"],ms=curMs(),shipD=f.ship==="express"?2:4,h=nextHol(ms,shipD),cd=new Date(h.ms-shipD*DAY);
+  let text=f.hook==="gift"?T.gift[h.k]:T[f.hook];
+  text=text.replace("{p}",T.p(+f.price||0)).replace("{c}",T.date(cd.getUTCDate(),cd.getUTCMonth()));
+  const vv=f.hook==="gift"?3:0;
+  if(T[f.offer])text+=T[f.offer];
+  if(f.giftcard&&f.hook==="gift")text+=T.gc;
+  const cta=T.cta[f.cta];
+  const head=`<div class="ph"><span class="av"></span><div><b>Your Studio</b><small>${T.spon}</small></div></div>`;
+  const foot=(x=f.hook==="gift"?T.gh:T.head)=>`<div class="pf"><div><small>yourstudio.pt</small><b>${esc(x)}</b></div><span class="cta">${esc(cta)}</span></div>`;
+  let html;
+  if(f.fmt==="reel")html=`<div style="padding:0 14px"><div class="reel">${art(vv)}<div class="ov"><b>Your Studio</b> · ${T.spon}<br>${esc(text)}<span class="cta">${esc(cta)}</span></div></div></div>`;
+  else if(f.fmt==="carousel")html=head+`<p class="pt">${esc(text)}</p><div class="car">${T.t.map((n,i)=>`<div><div class="media sq">${art(i?i:vv)}</div>${foot(n)}</div>`).join("")}</div>`;
+  else html=head+`<p class="pt">${esc(text)}</p><div class="media">${f.fmt==="room"?room(vv):art(vv)}${f.fmt==="video"?`<span class="play"><i></i></span><span class="dur">0:14</span>`:""}</div>`+foot();
+  $("preview").innerHTML=html;
+  $("pvNote").textContent=(f.lang==="en"?"Your ad in English.":f.lang==="both"?"Your ad in Portuguese. People who use Facebook in English see it in English.":"Your ad in Portuguese.")+(f.hook==="gift"?` Written for ${HN[h.k]}.`:"")+" Your settings drive the results, not the wording.";
 }
 
 /* ---------- coach ---------- */
-function coach(s){
-  const f=s.f,t=[],T=s.T,M=v=>money(v);
+function advice(){
+  const f=F(),C=cfg(f),W=g.days.slice(-28),t=[];
+  if(!W.length)return t;
   const add=(k,h,b,p)=>t.push({k,h,b,p});
-  if(f.obj==="sales"&&!f.pixel)add("bad","Install the pixel first","Without the pixel, Meta can't see who buys, so the Sales objective is flying blind and never finishes learning. Install the Meta pixel and Conversions API (Shopify, Squarespace and WooCommerce have plugins), then come back.",100);
-  if(f.obj==="traffic")add("bad","Cheap clicks, few buyers",`You paid ${M(s.cpc)} per click, which looks great. But Meta found people who click, not people who buy: ${T.pur} purchase${T.pur==1?"":"s"} from ${num(T.clk)} clicks. Switch to Sales and compare cost per purchase.`,90);
-  if(f.obj==="awareness"||f.obj==="engagement")add("info",f.obj==="awareness"?"Seen, not sold":"Liked, not bought",`You reached ${num(s.reach)} people${f.obj==="engagement"?` and got ${num(T.eng)} likes, comments and shares`:""}. That warms people up, but it rarely sells a painting directly. Use it to grow a retargeting audience, then sell with a Sales campaign.`,80);
-  if(s.under>=Math.ceil(f.days/3))add("bad","Your audience is too small to spend the budget",`Meta could only spend ${M(s.T.spend)} of ${M((+f.budget/RATE[f.cur])*f.days)}. Each person saw the ad about ${num(s.freq,1)} times. Lower the budget or widen the audience.`,85);
-  if(s.status==="Learning limited"&&f.obj==="sales"&&f.pixel){
-    const per=s.evTot?T.spend/s.evTot:0,need=per?50/7*per:0;
-    add("bad","Stuck in learning",`Meta saw ${num(s.evTot)} ${({purchase:"purchases",atc:"add-to-carts",lpv:"landing page views"})[s.evt]} over ${f.days} days but wants about 50 in a single week.${need?` At your costs that needs roughly ${M(need)} a day.`:""} With paintings, try optimizing for Add to cart or Landing page view instead.`,75);
-  }
-  if(s.status==="Active"&&s.exit)add("good","Learning finished",`Meta had enough data by day ${s.exit}, and costs steadied after that. Avoid big edits now: they restart learning.`,40);
-  if(s.freq>3.5)add("bad","People are tired of your ad",`Frequency reached ${num(s.freq,1)}, and the click rate fell from ${pct(s.firstFreq)} on day 1 to ${pct(s.lastCtr)}. Refresh the creative or widen the audience.`,70);
-  if(s.ctr<.006&&f.obj!=="awareness")add("bad","The ad isn't stopping the scroll",`Only ${pct(s.ctr)} clicked. Try showing the painting on a wall, a process video, or a different angle in the text.`,60);
-  else if(s.ctr>=.011)add("good","Strong creative",`${pct(s.ctr)} of viewers clicked. That's above the usual 1%.`,30);
-  if(T.clk>40&&T.lpv/T.clk<.7)add("bad","You pay for visitors who never arrive",`${pct(1-T.lpv/T.clk,0)} of clicks didn't load your page. Speed up the site on phones: compress images and remove heavy apps.`,65);
-  if(f.dest==="home")add("bad","Send people to the painting",`People who click a painting want that painting. Your homepage makes them hunt for it, and most leave. Link to the product page.`,62);
-  if(f.loc==="world"||f.loc==="us")add("info",f.loc==="world"?"Cheap views from the wrong places":"Far from home",`Impressions cost ${M(s.cpm)} per thousand, but few of these people will order a painting from your studio. Start close to home, then expand.`,55);
-  if(f.aud==="lookalike"&&+f.buyers<100)add("info","Too few buyers for a good lookalike",`With ${num(+f.buyers)} buyers, Meta has little to copy. Upload your newsletter list too, or use Advantage+ audience until you have 100+ buyers.`,50);
-  if(f.place==="reels"&&!["video","reel"].includes(f.fmt))add("info","Still image in a video place","Stories and Reels are full-screen video. A still painting gets skipped there. Use a vertical video, or let Advantage+ placements choose.",52);
-  if(T.pur>0&&T.pur<8)add("info","Small numbers, big luck",`${T.pur} sale${T.pur==1?"":"s"} is too few to judge. Run the same settings again and see how much the result moves. Decide on trends, not single runs.`,45);
-  if(T.pur===0&&T.lpv>50)add("info","Visitors, but no sales yet",`${num(T.lpv)} people saw your page. At your price, expect about one sale per ${num(1/Math.max(s.expCVR,1e-6))} visitors. Run longer, add an offer, or retarget these visitors.`,58);
-  if(s.val){
-    const sell=Math.max(0,Math.min(s.cut,14)-(15-f.days)+1);
-    if(+f.days===7)add("bad","Started too late",`Your campaign began on 8 February. Meta spends the first days learning, and your ${s.cut} February shipping cut-off leaves only ${sell} selling day${sell==1?"":"s"}. Start in mid-January so Meta has learned by the time gift buyers arrive.`,88);
-    else if(+f.days===30)add("good","An early start",`Starting on ${dl(15-30)} gave Meta two weeks to learn before the February rush.`,36);
-    if(s.spendAfter>0&&!s.gc)add("bad","You kept paying after your cut-off",`After ${s.cut} February nobody could get a painting in time, yet you spent ${M(s.spendAfter)} and sold ${s.purAfter}. Pause the ads on the cut-off date, or offer a gift card for late shoppers.`,82);
-    if(s.gc&&s.spendAfter>0)add(s.purAfter?"good":"info","Gift cards for late shoppers",`After the ${s.cut} February cut-off you sold ${s.purAfter} gift card${s.purAfter==1?"":"s"} for ${M(s.spendAfter)} in ads. Without them, those days would have sold almost nothing.`,48);
-    if(f.hook!=="valentine")add("info","Your ad doesn't mention Valentine's","In February many people are hunting for a gift. An ad that says \"Valentine's gift\" and gives a delivery date catches them; a regular ad mostly misses them.",68);
-    if(s.cpmEarly&&s.cpmLate)add("info","Ads got pricier near the 14th",`Impressions cost ${M(s.cpmEarly)} per thousand early on and ${M(s.cpmLate)} in the final days. Flower, chocolate and jewellery shops are all bidding for the same people. Spend your budget early.`,50);
-    if(s.P>400)add("info","Gift budgets are smaller",`Most Valentine's gifts cost far less than ${M(s.P)}. Offer smaller works or prints around ${({DKK:"800–1,500 kr",EUR:"€110–200",USD:"$120–220"})[cur()]} to catch more gift buyers.`,54);
-  }else if(f.hook==="valentine")add("bad","A Valentine's message out of season","Outside February a Valentine's ad looks odd and gets fewer clicks and sales. Switch Season to Valentine's Day, or pick another ad angle.",66);
-  if(s.roas>s.be&&T.pur>=3)add("good","This makes money",`ROAS ${num(s.roas,2)} is above your break-even of ${num(s.be,2)}. Scale slowly: raise the budget about 20% every few days so learning isn't reset.`,95);
+  const sp=sum(W,"sp"),spR=sum(W,"spR"),imp=sum(W,"imp"),clk=sum(W,"clk"),lpv=sum(W,"lpv"),pP=sum(W,"pP"),pR=sum(W,"pR"),pO=sum(W,"pO"),lost=sum(W,"lost");
+  const adsRev=(pP+pR)*C.aov,roas=sp+spR?adsRev/(sp+spR):0,L=W.at(-1),ms=curMs(),S=seasonDay(ms,C);
+  if(C.sales&&!C.pixel)add("bad","Install the pixel first","Without the pixel, Meta can't see who buys, so the Sales objective is flying blind, and retargeting can't run at all.",100);
+  if(f.obj==="traffic")add("bad","Cheap clicks, few buyers",`Clicks are cheap, but Meta found people who click, not people who buy: ${pP+pR} sale${pP+pR==1?"":"s"} from ads in the last 4 weeks. Switch to Sales and compare.`,90);
+  if(f.obj==="awareness"||f.obj==="engagement")add("info","Seen, not sold","This objective builds familiarity, which does bring some people back later. But it rarely sells a painting directly. Use Sales once the pixel works.",80);
+  if(g.P.st==="Learning limited"&&C.sales&&C.pixel)add("bad","Stuck in learning",`Meta wants about 50 ${({purchase:"purchases",atc:"add-to-carts",lpv:"page views"})[f.event]} a week. ${f.event==="purchase"?"No painter sells 50 a week: optimize for Add to cart instead.":"Raise the budget, or pick an easier event."}`,75);
+  if(L.fq>3.5)add("bad","People are tired of your ad",`Each person saw it ${num(L.fq,1)} times this month. Make a new ad or widen the audience.`,70);
+  else if(g.ad.warned)add("bad","Your ad is wearing out",`Clicks on ad #${g.ad.n} have dropped since it started. A new ad brings them back.`,68);
+  if(spR>0&&L.fqR>7)add("info","Retargeting is shouting at the same few people",`Your recent visitors saw the retargeting ad ${num(L.fqR,0)} times this month. Lower the retargeting budget: the pool is only about ${num(L.pool)} people.`,64);
+  if(C.BR===0&&C.pixel&&L.pool>600)add("info","Follow up with your visitors",`About ${num(L.pool)} recent visitors could see your ads again, and they buy several times more often than strangers. Try €2–4 a day for retargeting.`,60);
+  if(lost>0)add("bad","You're turning buyers away",`${lost} buyer${lost==1?"":"s"} found nothing left to buy in the last 4 weeks. Raise your price, paint more, or ${f.pauseOut?"lower the ad budget":"pause ads when you're sold out"}.`,85);
+  if(imp>3000&&clk/imp<.006)add("bad","The ad isn't stopping the scroll",`Only ${pct(clk/imp)} clicked. Try the painting on a wall, a process video, or another angle.`,58);
+  if(clk>40&&lpv/clk<.7)add("bad","You pay for visitors who never arrive",`${pct(1-lpv/clk,0)} of clicks didn't load your page. Speed up your site on phones.`,62);
+  if(f.dest==="home")add("bad","Send people to the painting","People who click a painting want that painting. Your homepage makes them hunt for it.",61);
+  if(f.lang==="en")add("info","Speak Portuguese","Most of your market scrolls past English ads. Try Portuguese, or Both so expats still get English.",57);
+  const nh=nextHol(ms,C.shipD),dTo=Math.round((nh.ms-ms)/DAY);
+  if(!C.giftHook&&dTo<=nh.win+10&&dTo>=C.shipD)add("info",`${HN[nh.k]} is coming`,`${dTo} days to go. Switch the ad angle to “A gift that lasts” ${dTo>nh.win?`around ${fmtDate(nh.ms-nh.win*DAY)}`:"now"}, and consider free gift wrapping.`,66);
+  if(C.giftHook&&!S.hol)add("bad","A gift message out of season","Between holidays a gift ad looks odd and sells less. Switch back to another angle until the next season starts.",67);
+  if(S.after&&!C.gc&&sp+spR>0)add("info","Too late for delivery","Gift buyers have stopped ordering. Pause until the holiday is over, or sell gift cards.",72);
+  if(sp+spR>0&&pP+pR>=3)add(roas>=C.be?"good":"bad",roas>=C.be?"The ads pay for themselves":"The ads lose money on their own",`ROAS over the last 4 weeks: ${num(roas,2)}, break-even ${num(C.be,2)}.${roas>=C.be?" Scale slowly: about 20% every week so learning isn't reset.":" Sales that come back later on their own may still make it worth it: watch your cash."}`,roas>=C.be?50:55);
+  const tot=pP+pR+pO;
+  if(tot>=3&&pO/tot>.4&&g.t>90)add("good","Earlier ads keep paying",`${pct(pO/tot,0)} of last month's sales came without an ad click: repeat buyers and people who remembered you. Ads Manager doesn't count these.`,45);
+  if(g.P.st==="Active")add("good","Learning finished","Meta has enough data, so costs are steadier. Avoid big edits: they restart learning.",30);
   return t.sort((a,b)=>b.p-a.p);
 }
 
 /* ---------- render ---------- */
-function headline(s){
-  const T=s.T;
-  if(T.pur===0)return s.f.obj==="sales"?`No sales yet, from ${num(T.lpv)} visits to your site`:`${num(s.reach)} people reached, no paintings sold`;
-  if(s.profit>0)return `Profitable: every ${unit(1,cur(),0)} spent brought back ${unit(s.roas,cur(),2)} in sales`;
-  return `Losing money: you need a ROAS of ${num(s.be,2)} and got ${num(s.roas,2)}`;
+const tipH=t=>`<div class="tipc ${t.k}"><h3><i></i>${esc(t.h)}</h3><p>${esc(t.b)}</p></div>`;
+const evH=e=>`<div class="ev ${e.k}"><i></i><time>${fmtDate(msOf(g,e.t))}</time><span>${esc(e.h)}</span></div>`;
+const stCls=s=>s==="Learning limited"?"limited":s;
+function months(){
+  const out=[];
+  g.days.forEach((d,i)=>{const dt=new Date(msOf(g,i)),key=dt.getUTCFullYear()*12+dt.getUTCMonth();let o=out.at(-1);
+    if(!o||o.key!==key){o={key,lab:`${MN[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`,sp:0,ads:0,oth:0,rev:0,net:0,cash:0,lost:0};out.push(o)}
+    o.sp+=d.sp+d.spR;o.ads+=d.pP+d.pR;o.oth+=d.pO;o.rev+=d.rev;o.net+=d.net;o.cash=d.cash;o.lost+=d.lost});
+  return out;
 }
-function render(s){
+function renderClock(){
+  $("ckDate").textContent=fmtDateY(curMs());
+  $("ckDay").textContent=g.t?`Day ${g.t+1} · ${num(g.t)} day${g.t==1?"":"s"} played`:"Day 1 · not started";
+  $("ckCash").textContent=money(g.cash);
+}
+function renderAll(){renderClock();renderDash();tips();preview()}
+function renderDash(){
   const out=$("out");
-  if(s.error){out.innerHTML=`<div class="err"><h3>Can't run this campaign</h3><p style="margin-top:6px">${esc(s.error)}</p></div>`;return}
-  const T=s.T,tips=coach(s),st=s.status==="Learning limited"?"limited":s.status;
-  const funnel=[["Impressions",T.imp],["Link clicks",T.clk],["Page views",T.lpv],["Add to cart",T.atc],["Purchases",T.pur]];
-  const mx=Math.log10(Math.max(T.imp,10));
+  if(!g.days.length){
+    out.innerHTML=`<div class="empty"><h2>Your shop opens on ${fmtDate(curMs())} ${new Date(curMs()).getUTCFullYear()}</h2><p>Set up your ads above, then press <b>Next day</b>, <b>Next week</b> or <b>Next month</b> in the bar at the bottom. Change settings whenever you like while it runs. Big changes restart Meta's learning, just as they do in Ads Manager.</p></div>`;
+    return;
+  }
+  const f=F(),C=cfg(f),D=g.days,M=months(),cm=M.at(-1),W=D.slice(-30),L=D.at(-1);
+  const sp30=sum(W,"sp")+sum(W,"spR"),ads30=sum(W,"pP")+sum(W,"pR"),roas=sp30?ads30*C.aov/sp30:0;
+  const lowMs=g.lowT>=0?msOf(g,g.lowT):0;
+  const head=g.cash>=0&&g.low<0?"You've earned back what you put in":g.cash>=0?"In the black so far":cm.net>0?"Making money this month, still paying back":`Still investing: ${money(-g.cash)} in so far`;
+  const tips=advice(),evs=g.log.slice().reverse();
+  const ps=(n,s,on)=>`<span class="status ${on?stCls(s):""}"><i></i>${n}: ${on?esc(s):"Off"}</span>`;
   out.innerHTML=`
-<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center"><span class="status ${st}"><i></i>${esc(s.status)}</span><span class="note">Run ${runs.length} · ${s.f.days} days · ${esc(label(s.f))}</span></div>
-<h2>${esc(headline(s))}</h2>
+<div class="pills">${ps("New people",g.P.st,C.B>0)}${ps("Retargeting",g.R.st,C.BR>0&&L.pool>=1)}<span class="note">Ad #${g.ad.n}, live ${g.ad.age} day${g.ad.age==1?"":"s"}</span><button type="button" class="ghost" id="newAd">Make a new ad</button></div>
+<h2>${esc(head)}</h2>
 <div class="hero">
- <div><div class="big ${s.profit<0?"neg":"pos"}">${money(s.profit)}</div><p class="bigl">Profit after ad spend and the cost of the art (${num(s.margin*100)}% margin)</p></div>
+ <div><div class="big ${g.cash<0?"neg":"pos"}">${money(g.cash)}</div><p class="bigl">Cash so far, after ad spend, the cost of the art and ${money(C.fixed)} a month in fixed costs.${g.low<0?` Lowest point: ${money(g.low)} on ${fmtDate(lowMs)}. That's how much you needed to put in so far.`:""}</p></div>
  <div class="two">
-  <div><b class="${T.pur&&s.roas<s.be?"neg":""}">${T.pur?num(s.roas,2):"–"}</b><small>ROAS · break-even ${num(s.be,2)}</small></div>
-  <div><b>${T.pur?money(s.cpa):"–"}</b><small>Cost per purchase · ${T.pur} sold</small></div>
+  <div><b class="${cm.net<0?"neg":""}">${money(cm.net)}</b><small>Profit in ${MNL[MN.indexOf(cm.lab.split(" ")[0])]}${new Date(curMs()).getUTCDate()===1?"":" so far"} · ${cm.ads+cm.oth} sold</small></div>
+  <div><b class="${ads30&&roas<C.be?"neg":""}">${ads30?num(roas,2):"–"}</b><small>ROAS, last 30 days · break-even ${num(C.be,2)}</small></div>
  </div>
+</div>
+<div>
+ <h3 style="margin-bottom:10px">Your cash, day by day</h3>
+ <svg class="chart" id="cashChart" aria-label="Cash over time"></svg>
+ <div class="legend"><span><i style="background:var(--blue)"></i>Cash</span><span><i style="background:var(--yel);height:10px"></i>Painting sold</span><span><i style="background:var(--red)"></i>Lowest point</span></div>
 </div>
 <div class="row">
- <div>Spent<b>${money(T.spend)}</b></div><div>Revenue<b>${money(T.rev)}</b></div><div>Reach<b>${num(s.reach)}</b></div><div>Frequency<b>${num(s.freq,1)}</b></div><div>CPM<b>${money(s.cpm)}</b></div><div>CTR (link)<b>${pct(s.ctr)}</b></div><div>CPC<b>${T.clk?money(s.cpc):"–"}</b></div><div>Conversion rate<b>${pct(s.cvr)}</b></div>
+ <div>Ad spend, 30 days<b>${money(sp30)}</b></div><div>Sold from ads<b>${ads30}</b></div><div>Sold without ads<b>${sum(W,"pO")}</b></div><div>Cost per ad sale<b>${ads30?money(sp30/ads30):"–"}</b></div><div>CPM<b>${L.cpm?money(L.cpm):"–"}</b></div><div>Frequency<b>${L.fq?num(L.fq,1):"–"}</b></div><div>In stock<b>${L.stock}</b></div><div>Customers<b>${num(g.buyers)}</b></div><div>Retargeting pool<b>${num(L.pool)}</b></div>
 </div>
 <div class="cols">
- <div><h3 style="margin-bottom:14px">What the coach says</h3><div class="coach">${tips.slice(0,3).map(tipH).join("")}
+ <div><h3 style="margin-bottom:14px">What the coach says</h3><div class="coach">${tips.slice(0,3).map(tipH).join("")||`<p class="note">Nothing to flag yet.</p>`}
  ${tips.length>3?`<details><summary>${tips.length-3} more note${tips.length>4?"s":""}</summary><div class="coach" style="margin-top:12px">${tips.slice(3).map(tipH).join("")}</div></details>`:""}</div></div>
- <div>
-  <h3 style="margin-bottom:14px">Where people dropped off</h3>
-  <div class="fun">${funnel.map(([n,v],i)=>`<div class="fr"><span>${n}</span><div class="bar"><span style="width:${v>0?Math.max(4,Math.log10(Math.max(v,1))/mx*100):0}%">${num(v)}</span></div>${i?`<em>${funnel[i-1][1]?pct(v/funnel[i-1][1],1):"–"} of the step before</em>`:""}</div>`).join("")}</div>
-  <p class="note" style="margin-top:8px">Bars use a log scale so small steps stay visible.</p>
-  <h3 style="margin:26px 0 10px">Spend and sales, day by day</h3>
-  <svg id="chart" aria-label="Cumulative spend and revenue by day"></svg>
-  <div class="legend"><span><i style="background:var(--ink)"></i>Total spent</span><span><i style="background:var(--blue)"></i>Total revenue</span><span><i style="background:var(--yel);height:10px"></i>Sale that day</span></div>
- </div>
+ <div><h3 style="margin-bottom:6px">What happened</h3><div class="feed">${evs.slice(0,8).map(evH).join("")||`<p class="note">Quiet so far.</p>`}</div>
+ ${evs.length>8?`<details style="border:0"><summary>Older events</summary><div class="feed">${evs.slice(8).map(evH).join("")}</div></details>`:""}</div>
+</div>
+<div>
+ <h3 style="margin-bottom:10px">Month by month</h3>
+ <table class="stack"><thead><tr><th>Month</th><th>Ad spend</th><th>Sold (ads + other)</th><th>Revenue</th><th>Profit</th><th>Cash at end</th></tr></thead><tbody>${M.slice().reverse().map(o=>`<tr><td>${o.lab}</td><td>${money(o.sp)}</td><td>${o.ads} + ${o.oth}${o.lost?` <span class="neg">(${o.lost} missed)</span>`:""}</td><td>${money(o.rev)}</td><td class="${o.net<0?"neg":"pos"}">${money(o.net)}</td><td class="${o.cash<0?"neg":""}">${money(o.cash)}</td></tr>`).join("")}</tbody></table>
+ <p class="note" style="margin-top:8px">“Other” means repeat customers and people who came back on their own, often after seeing an ad earlier.</p>
 </div>`;
-  draw();
-  const c=$("chart");if(c)chartRO.observe(c);
+  drawCash();ro.observe($("cashChart"));
 }
-let chartRO;
-const tipH=t=>`<div class="tipc ${t.k}"><h3><i></i>${esc(t.h)}</h3><p>${esc(t.b)}</p></div>`;
-function draw(){
-  const svg=$("chart");if(!svg||!last||!last.days)return;
-  const W=svg.clientWidth||600,H=240,pl=8,pr=8,pt=14,pb=26,dd=last.days,n=dd.length;
-  const mx=Math.max(...dd.map(d=>Math.max(d.cS,d.cR)),1);
-  const x=i=>pl+(W-pl-pr)*(n>1?i/(n-1):.5),y=v=>pt+(H-pt-pb)*(1-v/mx);
-  const line=k=>dd.map((d,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(d[k]).toFixed(1)).join("");
-  let g=`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--line)"/>`;
-  if(last.exit)g+=`<rect x="${pl}" y="${pt}" width="${x(last.exit-1)-pl}" height="${H-pt-pb}" fill="var(--wall)"/><text x="${pl+6}" y="${pt+14}" font-size="13" fill="var(--mut)">Learning</text>`;
-  dd.forEach((d,i)=>{if(d.pur)g+=`<rect x="${x(i)-5}" y="${H-pb-8*Math.min(d.pur,4)}" width="10" height="${8*Math.min(d.pur,4)}" rx="2" fill="var(--yel)"/>`});
-  g+=`<path d="${line("cS")}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="${line("cR")}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;
-  const L=dd[n-1];
-  g+=`<text x="${last.exit?x(last.exit-1)+6:pl+4}" y="${pt+14}" font-size="13" fill="var(--mut)">Top: ${esc(money(mx))}</text>`;
-  if(last.val){const ci=last.cut-dd[0].fd;if(ci>=0&&ci<n-1){const cx=(x(ci)+x(ci+1))/2;g+=`<line x1="${cx}" x2="${cx}" y1="${pt}" y2="${H-pb}" stroke="var(--red)" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${cx-6}" y="${H-pb-8}" text-anchor="end" font-size="13" fill="var(--red)">Last order for the 14th</text>`}}
-  const a0=last.val?dl(dd[0].fd):"Day 1",a1=last.val?"14 Feb":"Day "+n;
-  g+=`<text x="${pl}" y="${H-6}" font-size="13" fill="var(--mut)">${a0}</text><text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="13" fill="var(--mut)">${a1}</text>`;
-  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=g;
+function axisLabels(n,msAt,x,H){
+  let s="",lastX=-99;
+  for(let i=0;i<n;i++){const d=new Date(msAt(i));if(i&&new Date(msAt(i-1)).getUTCMonth()===d.getUTCMonth())continue;const px=x(i);if(px-lastX<46||px>x(n-1)-20&&i)continue;lastX=px;
+    s+=`<text x="${px}" y="${H-6}" font-size="13" fill="var(--mut)">${d.getUTCMonth()===0||!i?MN[d.getUTCMonth()]+" "+String(d.getUTCFullYear()).slice(2):MN[d.getUTCMonth()]}</text>`}
+  return s;
 }
-chartRO=new ResizeObserver(()=>draw());
+function drawCash(){
+  const svg=$("cashChart");if(!svg||!g.days.length)return;
+  const D=g.days,n=D.length,W=svg.clientWidth||600,H=260,pl=8,pr=12,pt=18,pb=28;
+  const lo=Math.min(0,...D.map(d=>d.cash)),hi=Math.max(0,...D.map(d=>d.cash)),rg=(hi-lo)||1;
+  const x=i=>pl+(W-pl-pr)*(n>1?i/(n-1):.5),y=v=>pt+(H-pt-pb)*(1-(v-lo)/rg);
+  let s=`<line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mut)" stroke-dasharray="3 4"/><text x="${W-pr}" y="${y(0)-6}" text-anchor="end" font-size="13" fill="var(--mut)">€0</text>`;
+  D.forEach((d,i)=>{const k=d.pP+d.pR+d.pO;if(k)s+=`<rect x="${x(i)-3}" y="${H-pb-7*Math.min(k,3)}" width="6" height="${7*Math.min(k,3)}" rx="2" fill="var(--yel)"/>`});
+  s+=`<path d="${D.map((d,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(d.cash).toFixed(1)).join("")}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`;
+  if(g.low<0&&g.lowT>=0){const lx=x(g.lowT),ly=y(g.low),right=lx<W/2;s+=`<circle cx="${lx}" cy="${ly}" r="5" fill="var(--red)"/><text x="${lx+(right?10:-10)}" y="${Math.min(ly+18,H-pb-12)}" text-anchor="${right?"start":"end"}" font-size="13" font-weight="600" fill="var(--red)">${money(g.low)}</text>`}
+  if(hi>0)s+=`<text x="${pl}" y="${pt-4}" font-size="13" fill="var(--mut)">${money(hi)}</text>`;
+  s+=axisLabels(n,i=>msOf(g,i),x,H);
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(()=>{drawCash();drawFan()});
 
-const OBN={awareness:"Awareness",traffic:"Traffic",engagement:"Engagement",sales:"Sales"};
-const AUN={broad:"Broad",interests:"Interests",retarget:"Retargeting",lookalike:"Lookalike",gift:"Gift buyers"};
-const FMN={single:"Painting photo",room:"On a wall",carousel:"Carousel",video:"Process video",reel:"Reel"};
-const LCN={dk:"Denmark",nordics:"Nordics",eu:"EU",us:"US",world:"Worldwide"};
-function label(f){return `${f.season==="val"?"Valentine's · ":""}${OBN[f.obj]}${f.obj==="sales"?" ("+({purchase:"purchase",atc:"add to cart",lpv:"page view"})[f.event]+")":""} · ${AUN[f.aud]}, ${LCN[f.loc]} · ${FMN[f.fmt]}${f.offer!=="none"?" · "+({ship:"free shipping",disc:"10% off",wrap:"gift wrap"})[f.offer]:""}${f.season==="val"&&f.giftcard?" · gift cards":""}${f.dest!=="product"?" · to "+f.dest:""}`}
-
-function renderLog(){
-  if(!runs.length){$("logt").innerHTML=`<p class="note">No runs yet.</p>`;return}
-  $("logt").innerHTML=`<table class="stack"><thead><tr><th>#</th><th>Setup</th><th>Spent</th><th>Sold</th><th>Cost per sale</th><th>ROAS</th><th>Profit</th><th></th></tr></thead><tbody>${runs.slice().reverse().map(r=>`<tr class="${r===runs[runs.length-1]?"cur":""}"><td>${r.n}</td><td class="lab">${esc(r.label)} · ${esc(money(r.budE))}/day, ${r.days} d</td><td>${money(r.spend)}</td><td>${r.pur}</td><td>${r.pur?money(r.cpa):"–"}</td><td class="${r.pur&&r.roas>=r.be?"pos":r.pur?"neg":""}">${r.pur?num(r.roas,2):"–"}</td><td class="${r.profit<0?"neg":"pos"}">${money(r.profit)}</td><td><button class="ghost" type="button" data-load="${r.n}">Load</button></td></tr>`).join("")}</tbody></table>`;
-}
-function renderChal(){
-  let nextSet=false;
-  $("chal").innerHTML=CHAL.map(c=>{
-    const done=runs.some(r=>c.ok(r,runs));let cls=done?"done":"";
-    if(!done&&!nextSet){cls="next";nextSet=true}
-    return `<div class="ch ${cls}"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><small>${done?"Done":cls==="next"?"Try this next":"Not yet"}</small></div>`;
-  }).join("");
-}
-
-function runIt(){
-  const f=F(),seed=(Math.random()*1e9)|0,s=sim(f,seed);
-  last=s;
-  if(!s.error){
-    runs.push({n:(runs.at(-1)?.n||0)+1,seed,f,label:label(f),budE:(+f.budget||0)/RATE[f.cur],days:+f.days,spend:s.T.spend,pur:s.T.pur,cpa:s.cpa,roas:s.roas,be:s.be,profit:s.profit,status:s.status,obj:f.obj,aud:f.aud});
-    if(runs.length>60)runs=runs.slice(-60);
-    save();
+/* ---------- forecast ---------- */
+const N_RUNS=150,FD=730;
+let fcs=[],fcLast=null;
+function fcOne(f,N=N_RUNS){
+  const C=cfg(f),start=Date.UTC(YEAR,+f.start||0,1),SA=[];
+  for(let t=0;t<FD;t++)SA.push(seasonDay(start+t*DAY,C));
+  const R={inv:[],pay:[],p2:[],lost:[],wk:[],cash:[]};
+  for(let i=0;i<N;i++){
+    const gg=newGame(f,1000+i*7919);
+    for(let t=0;t<FD;t++)step(gg,C,true,SA[t]);
+    R.inv.push(-gg.low);R.pay.push(gg.cash>=0?(gg.lastNeg<0?0:gg.lastNeg+1):Infinity);R.p2.push(gg.n2/12);R.lost.push(gg.lostT);R.wk.push(gg.wk);R.cash.push(gg.cash);
   }
-  render(s);renderLog();renderChal();
-  const c=$("chart");if(c)chartRO.observe(c);
+  const paid=R.pay.filter(p=>p<Infinity).length/N;
+  return{b:C.B,br:C.BR,inv90:Math.ceil(pctl(R.inv,.9)/50)*50,inv50:pctl(R.inv,.5),paid,payMed:pctl(R.pay,.5),p2:pctl(R.p2,.5),lost:pctl(R.lost,.5),R};
 }
-function save(){try{localStorage.setItem("metasim.runs",JSON.stringify(runs))}catch(e){}}
+const OBN={awareness:"Awareness",traffic:"Traffic",engagement:"Engagement",sales:"Sales"};
+const AUN={broad:"Broad",interests:"Interests",lookalike:"Lookalike",gift:"Gift buyers"};
+const FMN={single:"Painting photo",room:"On a wall",carousel:"Carousel",video:"Process video",reel:"Reel"};
+const LGN={pt:"Portuguese",en:"English",both:"PT + EN"};
+const label=f=>`${OBN[f.obj]}${f.obj==="sales"?" ("+({purchase:"purchase",atc:"add to cart",lpv:"page view"})[f.event]+")":""} · ${AUN[f.aud]} · ${FMN[f.fmt]}, ${LGN[f.lang]} · ${money(+f.budget||0)} + ${money(+f.rbudget||0)} retargeting a day · ${money(+f.price||0)} paintings, ${+f.cap||0}/month`;
+const mLab=d=>d===Infinity?"not within 2 years":d===0?"never in the red":`month ${Math.ceil((d+1)/30.44)}`;
+async function runForecast(auto){
+  const btn=$("fcBtn"),f=F();btn.disabled=true;
+  const base=+f.budget||0,ladder=[...new Set([0,5,10,20,40,base])].sort((a,b)=>a-b),rows=[];
+  for(let i=0;i<ladder.length;i++){
+    btn.textContent=`Working… ${i+1} of ${ladder.length}`;
+    await new Promise(r=>setTimeout(r,16));
+    const b=ladder[i];rows.push(fcOne(b===0?{...f,budget:0,rbudget:0}:{...f,budget:b},b===base?N_RUNS:100));
+  }
+  const me=rows.find(r=>r.b===base&&(base>0||r.br===0))||rows[0],none=rows.find(r=>r.b===0&&r.br===0);
+  fcLast={f,rows,me,none};
+  if(!auto){fcs.push({n:(fcs.at(-1)?.n||0)+1,f,label:label(f),inv:me.inv90,paid:me.paid,pay:me.payMed,p2:me.p2,add:me.p2-none.p2});
+  if(fcs.length>15)fcs=fcs.slice(-15);
+  try{localStorage.setItem("metasim.pt.fc",JSON.stringify(fcs))}catch(e){}}
+  btn.disabled=false;btn.textContent="Forecast again";
+  renderFc();renderFcLog();
+}
+function renderFc(){
+  const o=$("fcOut");if(!fcLast){o.innerHTML="";return}
+  const {f,rows,me,none}=fcLast,adsOn=me.b>0||me.br>0,gain=me.p2-none.p2;
+  const verdict=!adsOn?"Without ads, this is what your shop does on its own":me.paid>=.8&&me.p2>0&&gain>0?"Yes: with these settings the ads build a business":me.paid>=.4&&gain>0?"Maybe: it pays back in some futures, not others":"Not yet: these settings don't pay back within two years";
+  const good=rows.filter(r=>(r.b>0)&&r.paid>=.6).sort((a,b)=>b.p2-a.p2)[0];
+  let sents=[];
+  if(adsOn){
+    sents.push(`With ${money(me.b)} a day for new people and ${money(me.br)} for retargeting, set aside about <b>${money(me.inv90)}</b>. In 9 of 10 futures your cash never fell further than that; typically it fell to ${money(-me.inv50)}.`);
+    sents.push(me.payMed<Infinity?`In half the futures you had earned it all back by ${mLab(me.payMed)}.`:`In most futures the money had not come back after two years.`);
+    sents.push(`In year 2 the shop makes about ${money(me.p2)} a month, against ${money(none.p2)} without any ads, ${gain>=0?`so the ads add ${money(gain)} a month.`:`so the ads cost you ${money(-gain)} a month.`}`);
+    if(me.lost>=6)sents.push(`You'd miss about ${num(me.lost)} sales because nothing was left to sell. More paintings a month, or higher prices, raise that ceiling.`);
+    if(f.hook==="gift")sents.push(`A gift message all year hurts sales between holidays; when you play, switch it on only in season.`);
+    if(good&&good.b!==me.b)sents.push(`Of the budgets tried, ${money(good.b)} a day made the most in year 2 while still paying back in most futures.`);
+  }else sents.push(`No investment needed, but growth comes only from word of mouth: about ${money(me.p2)} a month in year 2.`);
+  o.innerHTML=`
+<h3 class="verdict">${esc(verdict)}</h3>
+<div class="hero">
+ <div><div class="big ${adsOn?"neg":"pos"}">${money(adsOn?me.inv90:0)}</div><p class="bigl">Money to set aside before the ads pay for themselves (9 in 10 futures stay within it).</p></div>
+ <div class="two">
+  <div><b>${me.payMed===Infinity?"–":me.payMed===0?"Day 1":"Month "+Math.ceil((me.payMed+1)/30.44)}</b><small>Earned back, typical · ${pct(me.paid,0)} of futures within 2 years</small></div>
+  <div><b class="${me.p2<0?"neg":""}">${money(me.p2)}</b><small>Profit per month in year 2, typical</small></div>
+ </div>
+</div>
+<p style="max-width:70ch">${sents.join(" ")}</p>
+<div><h3 style="margin-bottom:10px">Your cash over two years, in 150 futures</h3>
+<svg class="chart" id="fanChart" aria-label="Range of cash outcomes over two years"></svg>
+<div class="legend"><span><i style="background:var(--blue)"></i>Typical future</span><span><i style="background:color-mix(in srgb,var(--blue) 25%,transparent);height:10px"></i>8 in 10 futures fall in this band</span><span><i style="background:var(--red)"></i>Money to set aside</span></div></div>
+<div><h3 style="margin-bottom:10px">Other daily budgets for new people</h3>
+<table class="stack"><thead><tr><th>Budget a day</th><th>Set aside</th><th>Earned back, typical</th><th>Chance within 2 years</th><th>Profit a month, year 2</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r===me?"cur":""}"><td>${r.b===0?"No ads at all":money(r.b)+(r.br?` + ${money(r.br)} retargeting`:"")}${r===me?" (yours)":""}</td><td>${money(r.inv90)}</td><td>${mLab(r.payMed)}</td><td>${pct(r.paid,0)}</td><td class="${r.p2<0?"neg":"pos"}">${money(r.p2)}</td></tr>`).join("")}</tbody></table>
+<p class="note" style="margin-top:8px">Assumes you keep these settings for two years${+f.refresh?`, make a new ad every ${f.refresh} weeks`:", never change the ad"}, and start on ${fmtDate(Date.UTC(YEAR,+f.start||0,1))} ${YEAR}. Before income tax, and your own time is unpaid.</p></div>`;
+  drawFan();ro.observe($("fanChart"));
+}
+function drawFan(){
+  const svg=$("fanChart");if(!svg||!fcLast)return;
+  const me=fcLast.me,wk=me.R.wk,n=wk[0].length,W=svg.clientWidth||600,H=260,pl=8,pr=12,pt=18,pb=28;
+  const q=(p)=>Array.from({length:n},(_,i)=>pctl(wk.map(w=>w[i]),p)),p10=q(.1),p50=q(.5),p90=q(.9);
+  const lo=Math.min(0,-me.inv90*1.12,...p10),hi=Math.max(0,...p90),rg=(hi-lo)||1;
+  const x=i=>pl+(W-pl-pr)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-(v-lo)/rg);
+  const P=a=>a.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+  let s=`<path d="${P(p90)}${p10.map((v,i)=>"L"+x(n-1-i).toFixed(1)+" "+y(p10[n-1-i]).toFixed(1)).join("")}Z" fill="var(--blue)" fill-opacity=".18"/>`;
+  s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mut)" stroke-dasharray="3 4"/><text x="${pl+4}" y="${y(0)-8}" font-size="13" fill="var(--mut)" stroke="var(--wall)" stroke-width="4" paint-order="stroke">€0</text>`;
+  if(me.inv90>0)s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(-me.inv90)}" y2="${y(-me.inv90)}" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${pl+4}" y="${y(-me.inv90)-7}" font-size="13" font-weight="600" fill="var(--red)">Set aside ${money(me.inv90)}</text>`;
+  s+=`<path d="${P(p50)}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`;
+  s+=`<text x="${pl}" y="${pt-4}" font-size="13" fill="var(--mut)">${money(hi)}</text>`;
+  const st=Date.UTC(YEAR,+fcLast.f.start||0,1);
+  s+=axisLabels(n,i=>st+(i*7+6)*DAY,x,H);
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+function renderFcLog(){
+  if(fcs.length<2){$("fcLog").innerHTML="";return}
+  $("fcLog").innerHTML=`<h3 style="margin-bottom:6px">Your forecasts</h3><p class="note" style="margin-bottom:10px">Change one setting, forecast again, and compare. Load brings a forecast's settings back.</p><table class="stack"><thead><tr><th>#</th><th>Setup</th><th>Set aside</th><th>Earned back</th><th>Year 2 a month</th><th>Ads add</th><th></th></tr></thead><tbody>${fcs.slice().reverse().map((r,i)=>`<tr class="${i?"":"cur"}"><td>${r.n}</td><td class="lab">${esc(r.label)}</td><td>${money(r.inv)}</td><td>${mLab(r.pay??Infinity)}</td><td class="${r.p2<0?"neg":"pos"}">${money(r.p2)}</td><td class="${r.add<0?"neg":"pos"}">${money(r.add)}</td><td><button class="ghost" type="button" data-load="${r.n}">Load</button></td></tr>`).join("")}</tbody></table>`;
+}
 
 /* ---------- events ---------- */
 $("builder").addEventListener("change",e=>{
-  if(e.target.id==="cur"){
-    const prev=$("cur").dataset.prev||"DKK",nw=e.target.value,k=RATE[nw]/RATE[prev];
-    $("budget").value=Math.round(+$("budget").value*k);$("price").value=Math.round(+$("price").value*k/10)*10;
-    $("cur").dataset.prev=nw;
-    if(last&&!last.error)render(last);renderLog();
-  }
-  tips();preview();
+  if(e.target.id==="start"&&g&&g.t===0){g=newGame(F(),g.seed);save();renderAll();return}
+  tips();preview();try{localStorage.setItem("metasim.pt.f",JSON.stringify(F()))}catch(x){}
+  if(g&&g.days.length)renderDash();
 });
-$("builder").addEventListener("input",e=>{if(["price","budget","margin"].includes(e.target.id)){tips();preview()}});
+$("builder").addEventListener("input",e=>{if(["price","budget","rbudget","margin","cap"].includes(e.target.id)){tips();preview()}});
 $("builder").addEventListener("submit",e=>e.preventDefault());
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.id)));
 function showTab(id){document.querySelectorAll(".tabs button").forEach(b=>{const on=b.id===id;b.setAttribute("aria-selected",on);$(b.dataset.p).hidden=!on})}
-document.querySelectorAll("[data-pre]").forEach(b=>b.addEventListener("click",()=>{setF(PRE[b.dataset.pre]);tips();preview()}));
-$("run").addEventListener("click",()=>{runIt();$("results").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
-$("logt").addEventListener("click",e=>{const n=e.target.dataset?.load;if(!n)return;const r=runs.find(x=>x.n==n);if(r){const c=cur();setF({season:"none",giftcard:false,...r.f});$("cur").dataset.prev=r.f.cur;tips();preview();window.scrollTo({top:0,behavior:"auto"})}});
-$("clear").addEventListener("click",()=>{runs=[];save();renderLog();renderChal()});
+document.querySelectorAll("[data-pre]").forEach(b=>b.addEventListener("click",()=>{setF(PRE[b.dataset.pre]);tips();preview();if(g&&g.days.length)renderDash()}));
+document.querySelectorAll("[data-adv]").forEach(b=>b.addEventListener("click",()=>{stopPlay();advance(+b.dataset.adv)}));
+$("playBtn").addEventListener("click",()=>{if(playT){stopPlay();return}$("playBtn").textContent="Pause";playT=setInterval(()=>advance(1),160)});
+$("resetBtn").addEventListener("click",()=>{
+  const b=$("resetBtn");
+  if(!g.days.length||resetArm){clearTimeout(resetArm);resetArm=null;b.textContent="Start over";startOver();return}
+  b.textContent="Tap again to wipe";resetArm=setTimeout(()=>{resetArm=null;b.textContent="Start over"},3000);
+});
+$("out").addEventListener("click",e=>{if(e.target.id==="newAd"){g.last=sig(F());newAd(g,"you made one",false);save();renderAll()}});
+$("fcBtn").addEventListener("click",()=>runForecast(false));
+$("fcLog").addEventListener("click",e=>{const n=e.target.dataset?.load;if(!n)return;const r=fcs.find(x=>x.n==n);if(r){setF(r.f);tips();preview();window.scrollTo({top:0,behavior:"auto"})}});
 
 function start(d){
   d=d||{};
-  try{if(!d.runs){const s=localStorage.getItem("metasim.runs");if(s)d.runs=JSON.parse(s)}}catch(e){}
-  if(Array.isArray(d.runs))runs=d.runs;
+  try{const s=localStorage.getItem("metasim.pt.f");if(s&&!d.f)d.f=JSON.parse(s)}catch(e){}
   if(d.f)setF(d.f);
-  $("cur").dataset.prev=$("cur").value;
   if(d.tab)showTab(d.tab);
-  tips();preview();
-  if(runs.length){
-    const lr=runs.at(-1);last=sim(lr.f,lr.seed||1);
-    render(last);chartRO.observe($("chart"));renderLog();renderChal();
-  }else runIt();
-  window.claude?.hot?.snapshot?.(()=>({f:F(),runs,tab:document.querySelector('.tabs [aria-selected="true"]')?.id}));
+  try{const s=localStorage.getItem("metasim.pt.game");if(s){const x=JSON.parse(s);if(x&&x.v===VER)g=x}}catch(e){}
+  try{const s=localStorage.getItem("metasim.pt.fc");if(s)fcs=JSON.parse(s)||[]}catch(e){}
+  if(!g)g=newGame(F(),(Math.random()*1e9)|0);
+  renderAll();renderFcLog();
+  setTimeout(()=>runForecast(true),60);
+  window.claude?.hot?.snapshot?.(()=>({f:F(),tab:document.querySelector('.tabs [aria-selected="true"]')?.id}));
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
